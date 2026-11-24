@@ -47,7 +47,7 @@ function abrirModalHTML(html) {
   contenido.innerHTML = html;
   overlay.classList.remove("hidden");
   overlay.classList.add("flex");
-  overlay.scrollTop = 0;
+  contenido.scrollTop = 0;
   document.body.style.overflow = "hidden";
 }
 
@@ -102,30 +102,31 @@ function abrirColeccion(id) {
 
   const contacto = `
     <h3 class="text-zinc-50 text-xl ns-bold mb-2">Contacto del autor:</h3>
-    <p class="jm-regular text-zinc-50 mb-2"><strong>Email:</strong> <a class="text-amber-600 underline hover:text-amber-500" href="mailto:${esc(autor.email)}">${esc(autor.email)}</a></p>
-    ${autor.web ? `<p class="jm-regular text-zinc-50 mb-2"><strong>Sitio web:</strong> <a class="text-amber-600 underline hover:text-amber-500" href="${esc(autor.web)}" target="_blank" rel="noopener">${esc(autor.web.replace(/^https?:\/\//, ""))}</a></p>` : ""}
-    ${autor.instagram ? `<p class="jm-regular text-zinc-50 mb-2"><strong>Redes sociales:</strong> <a class="text-amber-600 underline hover:text-amber-500" href="https://instagram.com/${esc(autor.instagram)}" target="_blank" rel="noopener">@${esc(autor.instagram)}</a></p>` : ""}`;
+    <p class="jm-regular text-zinc-50 mb-2 break-words"><strong>Email:</strong> <a class="break-all text-amber-600 underline hover:text-amber-500" href="mailto:${esc(autor.email)}">${esc(autor.email)}</a></p>
+    ${autor.web ? `<p class="jm-regular text-zinc-50 mb-2 break-words"><strong>Sitio web:</strong> <a class="break-all text-amber-600 underline hover:text-amber-500" href="${esc(autor.web)}" target="_blank" rel="noopener">${esc(autor.web.replace(/^https?:\/\//, ""))}</a></p>` : ""}
+    ${autor.instagram ? `<p class="jm-regular text-zinc-50 mb-2 break-words"><strong>Redes sociales:</strong> <a class="text-amber-600 underline hover:text-amber-500" href="https://instagram.com/${esc(autor.instagram)}" target="_blank" rel="noopener">@${esc(autor.instagram)}</a></p>` : ""}`;
 
   abrirModalHTML(`
-    <div class="flex items-start justify-between gap-4">
-      <h2 class="text-2xl sm:text-3xl ns-bold text-zinc-50" id="openfoto-modal-titulo">${esc(col.titulo)}</h2>
-      <button class="shrink-0 text-zinc-400 hover:text-zinc-50 text-3xl leading-none" onclick="cerrarModal()" aria-label="Cerrar">&times;</button>
+    <div class="sticky top-0 z-10 flex items-start justify-between gap-4 rounded-t-lg border-b border-zinc-700 bg-zinc-800 px-5 py-4 sm:px-8 sm:py-5">
+      <h2 class="min-w-0 break-words text-xl ns-bold text-zinc-50 sm:text-3xl" id="openfoto-modal-titulo">${esc(col.titulo)}</h2>
+      <button class="shrink-0 rounded-lg p-1 text-3xl leading-none text-zinc-400 hover:text-zinc-50 focus:outline-none focus:ring-2 focus:ring-amber-600"
+              onclick="cerrarModal()" aria-label="Cerrar">&times;</button>
     </div>
-    <div class="mt-4">
-      <p class="jm-regular text-zinc-50 mb-2"><strong>Autor:</strong> ${esc(autor.nombre)}${autor.alias ? ` (${esc(autor.alias)})` : ""}</p>
-      <p class="jm-regular text-zinc-50 mb-2"><strong>Colección:</strong> ${esc(col.titulo)}${col.anio ? ` · ${esc(col.anio)}` : ""}</p>
-      <p class="jm-regular text-zinc-50 mb-4"><strong>Narrativa:</strong> ${esc(col.narrativa)}</p>
-      ${col.tecnica ? `<p class="jm-regular text-zinc-50 mb-4"><strong>Técnica:</strong> ${esc(col.tecnica)}</p>` : ""}
-      ${col.inspiracion ? `<p class="jm-regular text-zinc-50 mb-4"><strong>Inspiración:</strong> ${esc(col.inspiracion)}</p>` : ""}
-    </div>
-    <hr class="my-6 border-zinc-700">
-    ${contacto}
-    <hr class="my-6 border-zinc-700">
-    <div class="flex flex-wrap items-baseline justify-between gap-2 mb-4">
-      <h3 class="text-zinc-50 text-xl ns-bold">La serie completa</h3>
-      <span class="jm-regular-mini text-zinc-400">${serie.length} ${serie.length === 1 ? "fotografía" : "fotografías"}</span>
-    </div>
-    <div class="space-y-4">${galeria}</div>`);
+    <div class="px-5 pb-6 pt-4 sm:px-8 sm:pb-8 sm:pt-5">
+      <p class="jm-regular text-zinc-50 mb-2 break-words"><strong>Autor:</strong> ${esc(autor.nombre)}${autor.alias ? ` (${esc(autor.alias)})` : ""}</p>
+      <p class="jm-regular text-zinc-50 mb-2 break-words"><strong>Colección:</strong> ${esc(col.titulo)}${col.anio ? ` · ${esc(col.anio)}` : ""}</p>
+      <p class="jm-regular text-zinc-50 mb-4 break-words"><strong>Narrativa:</strong> ${esc(col.narrativa)}</p>
+      ${col.tecnica ? `<p class="jm-regular text-zinc-50 mb-4 break-words"><strong>Técnica:</strong> ${esc(col.tecnica)}</p>` : ""}
+      ${col.inspiracion ? `<p class="jm-regular text-zinc-50 mb-4 break-words"><strong>Inspiración:</strong> ${esc(col.inspiracion)}</p>` : ""}
+      <hr class="my-6 border-zinc-700">
+      ${contacto}
+      <hr class="my-6 border-zinc-700">
+      <div class="flex flex-wrap items-baseline justify-between gap-2 mb-4">
+        <h3 class="text-zinc-50 text-xl ns-bold">La serie completa</h3>
+        <span class="jm-regular-mini text-zinc-400">${serie.length} ${serie.length === 1 ? "fotografía" : "fotografías"}</span>
+      </div>
+      <div class="space-y-5">${galeria}</div>
+    </div>`);
 }
 
 /* ---------- Componentes ---------- */

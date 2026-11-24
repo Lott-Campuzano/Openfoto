@@ -44,3 +44,10 @@
     font-weight: bold;
     font-style: normal;
 }
+
+/* El modal cabe en cualquier pantalla: con dvh en móviles evita que la
+   barra del navegador tape la cabecera o el final de la serie. */
+.modal-openfoto {
+    max-height: 90vh;
+    max-height: calc(100dvh - 2rem);
+}
