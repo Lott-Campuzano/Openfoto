@@ -42,14 +42,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
 function abrirModalHTML(html) {
   const overlay = document.getElementById("openfoto-modal");
-  document.getElementById("openfoto-modal-contenido").innerHTML = html;
+  const contenido = document.getElementById("openfoto-modal-contenido");
+  if (!overlay || !contenido) return;
+  contenido.innerHTML = html;
   overlay.classList.remove("hidden");
   overlay.classList.add("flex");
+  overlay.scrollTop = 0;
   document.body.style.overflow = "hidden";
 }
 
 function cerrarModal() {
   const overlay = document.getElementById("openfoto-modal");
+  if (!overlay) return;
   overlay.classList.add("hidden");
   overlay.classList.remove("flex");
   document.body.style.overflow = "";
@@ -57,6 +61,11 @@ function cerrarModal() {
 
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") cerrarModal();
+});
+
+// Cerrar al tocar el fondo oscuro (fuera de la ficha).
+document.addEventListener("click", (e) => {
+  if (e.target && e.target.id === "openfoto-modal") cerrarModal();
 });
 
 /* ---------- Índice de colecciones (por página) ---------- */
@@ -77,33 +86,46 @@ function abrirColeccion(id) {
   if (!registro) return;
   const { coleccion: col, autor } = registro;
 
-  const galeria = (col.fotos && col.fotos.length ? col.fotos : [col.portada])
-    .map((src, i) => `
-      <div class="group relative flex h-48 items-end overflow-hidden rounded-lg bg-gray-100 shadow-lg md:col-span-2 md:h-80">
-        <img alt="${esc(col.titulo)} — imagen ${i + 1}" class="h-full w-full object-cover rounded-lg shadow-md" loading="lazy" decoding="async" src="${esc(src)}">
-      </div>`)
-    .join("");
+  // Serie completa: la portada primero y luego el resto de la colección,
+  // sin repetir imágenes. Así el modal muestra la serie entera, no una sola foto.
+  const serie = [...new Set([col.portada, ...(col.fotos || [])].filter(Boolean))];
+
+  const galeria = serie.map((src, i) => `
+      <figure class="space-y-2">
+        <img alt="${esc(col.titulo)} — fotografía ${i + 1} de ${serie.length}, de ${esc(autor.nombre)}"
+             class="w-full h-auto rounded-lg bg-zinc-900 shadow-lg shadow-zinc-950/50"
+             decoding="async" src="${esc(src)}">
+        <figcaption class="jm-regular-mini text-zinc-400 text-right">
+          ${String(i + 1).padStart(2, "0")} / ${String(serie.length).padStart(2, "0")}
+        </figcaption>
+      </figure>`).join("");
 
   const contacto = `
     <h3 class="text-zinc-50 text-xl ns-bold mb-2">Contacto del autor:</h3>
-    <p class="jm-regular text-zinc-50 mb-2"><strong>Email:</strong> ${esc(autor.email)}</p>
+    <p class="jm-regular text-zinc-50 mb-2"><strong>Email:</strong> <a class="text-amber-600 underline hover:text-amber-500" href="mailto:${esc(autor.email)}">${esc(autor.email)}</a></p>
     ${autor.web ? `<p class="jm-regular text-zinc-50 mb-2"><strong>Sitio web:</strong> <a class="text-amber-600 underline hover:text-amber-500" href="${esc(autor.web)}" target="_blank" rel="noopener">${esc(autor.web.replace(/^https?:\/\//, ""))}</a></p>` : ""}
     ${autor.instagram ? `<p class="jm-regular text-zinc-50 mb-2"><strong>Redes sociales:</strong> <a class="text-amber-600 underline hover:text-amber-500" href="https://instagram.com/${esc(autor.instagram)}" target="_blank" rel="noopener">@${esc(autor.instagram)}</a></p>` : ""}`;
 
   abrirModalHTML(`
-    <button class="text-zinc-50 hover:text-white float-right text-xl font-bold" onclick="cerrarModal()" aria-label="Cerrar">&times;</button>
-    <h2 class="text-zinc-50 text-2xl ns-bold mb-4">${esc(col.titulo)}</h2>
-    <p class="jm-regular text-zinc-50 mb-2"><strong>Autor:</strong> ${esc(autor.nombre)}${autor.alias ? ` (${esc(autor.alias)})` : ""}</p>
-    <p class="jm-regular text-zinc-50 mb-2"><strong>Colección:</strong> ${esc(col.titulo)}${col.anio ? ` · ${esc(col.anio)}` : ""}</p>
-    <p class="jm-regular text-zinc-50 mb-4"><strong>Narrativa:</strong> ${esc(col.narrativa)}</p>
-    ${col.tecnica ? `<p class="jm-regular text-zinc-50 mb-4"><strong>Técnica:</strong> ${esc(col.tecnica)}</p>` : ""}
-    ${col.inspiracion ? `<p class="jm-regular text-zinc-50 mb-4"><strong>Inspiración:</strong> ${esc(col.inspiracion)}</p>` : ""}
-    <hr class="my-4 border-zinc-700">
+    <div class="flex items-start justify-between gap-4">
+      <h2 class="text-2xl sm:text-3xl ns-bold text-zinc-50" id="openfoto-modal-titulo">${esc(col.titulo)}</h2>
+      <button class="shrink-0 text-zinc-400 hover:text-zinc-50 text-3xl leading-none" onclick="cerrarModal()" aria-label="Cerrar">&times;</button>
+    </div>
+    <div class="mt-4">
+      <p class="jm-regular text-zinc-50 mb-2"><strong>Autor:</strong> ${esc(autor.nombre)}${autor.alias ? ` (${esc(autor.alias)})` : ""}</p>
+      <p class="jm-regular text-zinc-50 mb-2"><strong>Colección:</strong> ${esc(col.titulo)}${col.anio ? ` · ${esc(col.anio)}` : ""}</p>
+      <p class="jm-regular text-zinc-50 mb-4"><strong>Narrativa:</strong> ${esc(col.narrativa)}</p>
+      ${col.tecnica ? `<p class="jm-regular text-zinc-50 mb-4"><strong>Técnica:</strong> ${esc(col.tecnica)}</p>` : ""}
+      ${col.inspiracion ? `<p class="jm-regular text-zinc-50 mb-4"><strong>Inspiración:</strong> ${esc(col.inspiracion)}</p>` : ""}
+    </div>
+    <hr class="my-6 border-zinc-700">
     ${contacto}
-    <hr class="my-4 border-zinc-700">
-    <div class="p-0 rounded-lg shadow-lg pt-2">
-      <div class="grid grid-cols-2 md:grid-cols-3 gap-4">${galeria}</div>
-    </div>`);
+    <hr class="my-6 border-zinc-700">
+    <div class="flex flex-wrap items-baseline justify-between gap-2 mb-4">
+      <h3 class="text-zinc-50 text-xl ns-bold">La serie completa</h3>
+      <span class="jm-regular-mini text-zinc-400">${serie.length} ${serie.length === 1 ? "fotografía" : "fotografías"}</span>
+    </div>
+    <div class="space-y-4">${galeria}</div>`);
 }
 
 /* ---------- Componentes ---------- */
@@ -123,7 +145,7 @@ function tarjetaColeccion(col, autor) {
             </div>
           </div>
         </div>
-        <img class="w-full h-48 sm:h-64 md:h-80 object-cover rounded-lg" loading="lazy" decoding="async"
+        <img class="w-full h-48 sm:h-64 md:h-80 object-cover rounded-lg" decoding="async"
              src="${esc(col.portada)}" alt="Colección ${esc(col.titulo)} de ${esc(autor.nombre)}">
       </div>
     </button>`;
@@ -155,12 +177,19 @@ function bloqueHistoria(col, autor) {
     </div>`;
 }
 
-// Tarjeta de creador (para creators.html)
+// Tarjeta de creador (para creators.html): cada colección se ve con su portada.
 function tarjetaCreador(autor) {
   const iniciales = autor.nombre.split(" ").map(p => p[0]).slice(0, 2).join("").toUpperCase();
-  const chips = autor.colecciones.map(col => `
-    <button class="rounded-full border border-zinc-600 bg-zinc-800 px-3 py-1 jm-regular-mini text-zinc-300 hover:text-amber-500 hover:border-amber-600 transition"
-            onclick="abrirColeccion('${esc(col.id)}')">${esc(col.titulo)}</button>`).join("");
+  const bio = autor.bio || "Fotógrafo invitado a Openfoto.";
+  const colecciones = autor.colecciones.map(col => `
+    <button class="group relative overflow-hidden rounded-lg text-left" onclick="abrirColeccion('${esc(col.id)}')" aria-label="Ver colección ${esc(col.titulo)}${col.anio ? ` (${esc(col.anio)})` : ""}">
+      <img class="h-28 w-full object-cover transition duration-300 group-hover:scale-105" decoding="async"
+           src="${esc(col.portada)}" alt="Portada de ${esc(col.titulo)}">
+      <span class="absolute inset-x-0 bottom-0 bg-zinc-950/70 px-2 py-1.5">
+        <span class="block jm-regular-mini text-zinc-50 leading-tight">${esc(col.titulo)}</span>
+        ${col.anio ? `<span class="block jm-regular-mini text-zinc-400">${esc(col.anio)}</span>` : ""}
+      </span>
+    </button>`).join("");
 
   return `
     <article class="rounded-lg bg-zinc-800 p-6 shadow-lg shadow-zinc-950/50 flex flex-col gap-4">
@@ -171,13 +200,13 @@ function tarjetaCreador(autor) {
           ${autor.alias ? `<p class="jm-regular-mini text-amber-600">${esc(autor.alias)}</p>` : ""}
         </div>
       </div>
-      <p class="ns-light text-zinc-300 text-sm leading-relaxed">${esc(autor.bio)}</p>
+      <p class="ns-light text-zinc-300 text-sm leading-relaxed">${esc(bio)}</p>
       <div class="jm-regular-mini text-zinc-400 space-y-1">
         <p><strong class="text-zinc-50">Contacto:</strong> ${esc(autor.email)}</p>
         ${autor.web ? `<p><a class="text-amber-600 underline hover:text-amber-500" href="${esc(autor.web)}" target="_blank" rel="noopener">${esc(autor.web.replace(/^https?:\/\//, ""))}</a></p>` : ""}
         ${autor.instagram ? `<p><a class="text-amber-600 underline hover:text-amber-500" href="https://instagram.com/${esc(autor.instagram)}" target="_blank" rel="noopener">@${esc(autor.instagram)}</a></p>` : ""}
       </div>
-      <div class="flex flex-wrap gap-2 pt-1">${chips}</div>
+      <div class="grid grid-cols-2 gap-2 pt-1">${colecciones}</div>
     </article>`;
 }
 

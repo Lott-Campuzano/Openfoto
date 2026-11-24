@@ -8,11 +8,11 @@ Demo: https://openfoto.vercel.app/
 
 | Página | Qué hace |
 | --- | --- |
-| `index.html` | Portada: tarjetas y franjas de colecciones, generadas desde el arreglo de datos. |
-| `collections.html` | Todas las colecciones publicadas con su narrativa, técnica e inspiración. |
-| `creators.html` | Todos los fotógrafos que han contribuido, con su contacto y colecciones. |
+| `index.html` | Portada: tarjetas con la portada de cada colección y franjas de historias, generadas desde el arreglo de datos. |
+| `collections.html` | Rejilla de portadas. Al abrir una colección se ve la serie completa con su narrativa, técnica, inspiración y contacto. |
+| `creators.html` | Todos los fotógrafos que han contribuido, con su contacto y las portadas de sus colecciones. |
 | `us.html` | Sobre el proyecto y cómo funciona la publicación por invitación. |
-| `invitacion.html` | Formulario de publicación. Solo se abre con un enlace de invitación (`?token=…`). |
+| `invitacion.html` | Formulario guiado de publicación. Solo se abre con un enlace de invitación (`?token=…`) y explica qué hacer si el enlace no está activo. |
 | `panel.html` | Panel del curador (uso local, no se publica): invitaciones, revisión y aprobación. |
 
 ## Panel del curador: solo local
@@ -34,8 +34,8 @@ envía al fotógrafo.
 1. **Generar invitación (local)** — abre `panel.html` en tu máquina y pulsa
    *Generar invitación*; copia el enlace y envíaselo al fotógrafo.
 2. **El fotógrafo completa el formulario** — datos de contacto, colección,
-   descripción de las fotografías, técnica e inspiración, y hasta 6 fotos
-   (se optimizan en su propio dispositivo).
+   descripción de las fotografías, técnica e inspiración, y de 1 a 6 fotos
+   (se optimizan en su propio dispositivo; la primera es la portada).
 3. **Revisión (local)** — el envío queda pendiente en `panel.html`; al
    aprobarlo aparece en Colecciones y Creadores de tu navegador.
 4. **Publicación permanente** — exporta el JSON desde el panel y añádelo al

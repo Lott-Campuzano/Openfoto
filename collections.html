@@ -60,12 +60,10 @@
             </span>
             </h1>
             <p class="jm-regular-mini text-zinc-400 max-w-screen-sm mt-4" id="resumen-colecciones"></p>
+            <p class="jm-regular-mini text-zinc-400 mt-2">Abre una colección para ver la serie completa, su técnica y su inspiración.</p>
             <br>
 
             <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-4" id="grid-colecciones"></div>
-
-            <!-- Detalle en texto: ficha de cada colección con técnica e inspiración -->
-            <div class="mt-16 space-y-6" id="fichas-colecciones"></div>
         </div>
     </section>
 </main>
@@ -81,9 +79,9 @@
 </footer>
 
 <!-- Modal compartido de Openfoto -->
-<div aria-modal="true" class="fixed inset-0 bg-zinc-900/60 backdrop-blur-sm hidden items-center justify-center z-50 overflow-y-auto py-10"
+<div aria-labelledby="openfoto-modal-titulo" aria-modal="true" class="fixed inset-0 bg-zinc-900/60 backdrop-blur-sm hidden items-center justify-center z-50 overflow-y-auto py-10"
      id="openfoto-modal" role="dialog">
-    <div class="bg-zinc-800 p-6 rounded-lg max-w-4xl w-full mx-auto text-left shadow-2xl shadow-zinc-300/50"
+    <div class="bg-zinc-800 p-6 sm:p-8 rounded-lg max-w-4xl w-full mx-auto text-left shadow-2xl shadow-zinc-300/50"
          id="openfoto-modal-contenido"></div>
 </div>
 
@@ -101,20 +99,6 @@
 
         document.getElementById("grid-colecciones").innerHTML =
             planas.map(({ col, autor }) => tarjetaColeccion(col, autor)).join("");
-
-        // Fichas en texto, ordenadas del revés para que lo nuevo quede arriba
-        document.getElementById("fichas-colecciones").innerHTML = planas.slice().reverse().map(({ col, autor }) => `
-            <article class="rounded-lg bg-zinc-800 p-6 shadow-lg shadow-zinc-950/50">
-                <div class="flex flex-wrap items-baseline justify-between gap-2">
-                    <h2 class="text-2xl ns-bold text-zinc-50">${esc(col.titulo)}</h2>
-                    <span class="jm-regular-mini text-amber-600">${esc(autor.nombre)}${col.anio ? ` · ${esc(col.anio)}` : ""}</span>
-                </div>
-                <p class="ns-light text-zinc-300 mt-3 leading-relaxed">${esc(col.narrativa)}</p>
-                ${col.tecnica ? `<p class="jm-regular-mini text-zinc-400 mt-3"><strong class="text-zinc-50">Técnica:</strong> ${esc(col.tecnica)}</p>` : ""}
-                ${col.inspiracion ? `<p class="jm-regular-mini text-zinc-400 mt-2"><strong class="text-zinc-50">Inspiración:</strong> ${esc(col.inspiracion)}</p>` : ""}
-                <button class="mt-4 inline-block rounded-lg border border-zinc-500 bg-transparent px-4 py-2 jm-regular-mini text-zinc-300 hover:text-zinc-100 hover:ring-1 hover:ring-zinc-300 transition"
-                        onclick="abrirColeccion('${esc(col.id)}')">Ver galería</button>
-            </article>`).join("");
     });
 </script>
 </body>

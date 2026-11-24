@@ -54,58 +54,102 @@
     <div class="container mx-auto max-w-screen-md">
 
         <!-- Estado: enlace sin invitación válida -->
-        <section class="rounded-lg bg-zinc-800 p-8 shadow-lg shadow-zinc-950/50 text-center" id="sin-invitacion" hidden>
-            <h1 class="text-3xl ns-bold text-zinc-50">Enlace no válido</h1>
+        <section class="rounded-lg bg-zinc-800 p-6 sm:p-8 shadow-lg shadow-zinc-950/50" id="sin-invitacion" hidden>
+            <p class="jm-regular-mini text-amber-600">Publicar en Openfoto</p>
+            <h1 class="text-3xl ns-bold text-zinc-50 mt-2">Este enlace no está activo.</h1>
             <p class="ns-light text-zinc-300 mt-4 leading-relaxed">
-                Openfoto se publica por invitación: nadie puede publicar por su cuenta.
-                Si el equipo te invitó, revisa que el enlace que te enviaron esté completo
-                (incluye un <span class="jm-regular-mini text-amber-600">?token=…</span> al final).
+                Puede que esté incompleto o que ya se haya usado. Cada invitación sirve
+                para enviar una sola colección, así que no se puede reutilizar.
             </p>
-            <p class="jm-regular-mini text-zinc-400 mt-6">
-                <a class="text-amber-600 underline hover:text-amber-500" href="./us.html">Conoce cómo funciona la invitación</a>
-            </p>
+            <ul class="mt-6 space-y-3 jm-regular-mini text-zinc-300">
+                <li class="flex gap-3">
+                    <span class="text-amber-600 shrink-0">01</span>
+                    <span><strong class="text-zinc-50">Si aún no enviaste tu colección:</strong> abre el enlace completo, tal como te lo enviaron. Debe terminar en <span class="text-amber-600">?token=…</span>.</span>
+                </li>
+                <li class="flex gap-3">
+                    <span class="text-amber-600 shrink-0">02</span>
+                    <span><strong class="text-zinc-50">Si ya la enviaste:</strong> no tienes que hacer nada más. Está en revisión y aparecerá en <a class="text-amber-600 underline hover:text-amber-500" href="./collections.html">Colecciones</a> cuando sea aprobada.</span>
+                </li>
+                <li class="flex gap-3">
+                    <span class="text-amber-600 shrink-0">03</span>
+                    <span><strong class="text-zinc-50">Si necesitas una invitación:</strong> escribe por Instagram a <a class="text-amber-600 underline hover:text-amber-500" href="https://instagram.com/Lott_Campuzano" target="_blank" rel="noopener">@Lott_Campuzano</a> y cuéntanos qué colección quieres publicar.</span>
+                </li>
+            </ul>
+            <div class="mt-8 flex flex-wrap gap-3">
+                <a class="rounded-lg bg-amber-600 px-5 py-2.5 jm-bold text-zinc-950 hover:bg-amber-500 transition" href="https://instagram.com/Lott_Campuzano" target="_blank" rel="noopener">Pedir una invitación</a>
+                <a class="rounded-lg border border-zinc-500 px-5 py-2.5 jm-regular-mini text-zinc-300 hover:text-zinc-100 hover:ring-1 hover:ring-zinc-300 transition" href="./us.html">Cómo funciona Openfoto</a>
+            </div>
         </section>
 
         <!-- Estado: envío completado -->
-        <section class="rounded-lg bg-zinc-800 p-8 shadow-lg shadow-zinc-950/50 text-center" id="envio-listo" hidden>
-            <h1 class="text-3xl ns-bold text-zinc-50">¡Colección recibida!</h1>
+        <section class="rounded-lg bg-zinc-800 p-6 sm:p-8 shadow-lg shadow-zinc-950/50" id="envio-listo" hidden>
+            <p class="jm-regular-mini text-amber-600">Envío completado</p>
+            <h1 class="text-3xl ns-bold text-zinc-50 mt-2">Recibimos tu colección.</h1>
             <p class="ns-light text-zinc-300 mt-4 leading-relaxed">
-                Gracias por compartir tu trabajo. Tu envío quedó en revisión:
-                cuando el equipo lo apruebe aparecerá en
+                Tu envío quedó en revisión: no se publica automáticamente. Cuando el equipo
+                lo apruebe, la colección aparecerá en
                 <a class="text-amber-600 underline hover:text-amber-500" href="./collections.html">Colecciones</a> y tu ficha en
                 <a class="text-amber-600 underline hover:text-amber-500" href="./creators.html">Creadores</a>.
             </p>
-            <p class="jm-regular-mini text-zinc-400 mt-6">Este enlace de invitación ya se usó y no admite otro envío.</p>
+            <p class="jm-regular-mini text-zinc-400 mt-4">
+                Si necesitas corregir algo antes de la revisión, escríbenos por Instagram a
+                <a class="text-amber-600 underline hover:text-amber-500" href="https://instagram.com/Lott_Campuzano" target="_blank" rel="noopener">@Lott_Campuzano</a>.
+            </p>
+            <p class="jm-regular-mini text-zinc-400 mt-2">Este enlace de invitación ya se usó y no admite otro envío.</p>
+            <div class="mt-6 flex flex-wrap gap-3">
+                <a class="rounded-lg border border-zinc-500 px-5 py-2.5 jm-regular-mini text-zinc-300 hover:text-zinc-100 hover:ring-1 hover:ring-zinc-300 transition" href="./collections.html">Ver colecciones</a>
+                <a class="rounded-lg border border-zinc-500 px-5 py-2.5 jm-regular-mini text-zinc-300 hover:text-zinc-100 hover:ring-1 hover:ring-zinc-300 transition" href="./index.html">Volver al inicio</a>
+            </div>
         </section>
 
         <!-- Estado: error al guardar (espacio lleno, etc.) -->
-        <section class="rounded-lg bg-zinc-800 p-8 shadow-lg shadow-zinc-950/50 text-center" id="error-guardado" hidden>
-            <h1 class="text-3xl ns-bold text-zinc-50">No pudimos guardar tu envío</h1>
+        <section class="rounded-lg bg-zinc-800 p-6 sm:p-8 shadow-lg shadow-zinc-950/50" id="error-guardado" hidden>
+            <p class="jm-regular-mini text-amber-600">Algo salió mal</p>
+            <h1 class="text-3xl ns-bold text-zinc-50 mt-2">No pudimos guardar tu envío</h1>
             <p class="ns-light text-zinc-300 mt-4 leading-relaxed" id="error-guardado-detalle"></p>
+            <p class="jm-regular-mini text-zinc-400 mt-4">
+                Vuelve a intentarlo con menos fotos o de menor resolución. Si sigue fallando,
+                escríbenos por Instagram a
+                <a class="text-amber-600 underline hover:text-amber-500" href="https://instagram.com/Lott_Campuzano" target="_blank" rel="noopener">@Lott_Campuzano</a>.
+            </p>
         </section>
 
         <!-- Formulario de invitación -->
         <section id="formulario-invitacion" hidden>
-            <h1 class="text-3xl ns-bold text-zinc-50 sm:text-4xl">
-                Bienvenido a Openfoto,
+            <p class="jm-regular-mini text-amber-600">Tu invitación está activa</p>
+            <h1 class="text-3xl ns-bold text-zinc-50 sm:text-4xl mt-2">
+                Publica tu colección
                 <span class="block w-full ns-bold text-transparent bg-clip-text bg-gradient-to-r from-yellow-500 via-amber-600 to-red-700 lg:inline">
-                tu lugar te está esperando.
-            </span>
+                en Openfoto.
+                </span>
             </h1>
             <p class="jm-regular-mini text-zinc-400 mt-4 max-w-screen-sm">
-                Este enlace es personal: solo tú puedes usarlo para publicar una colección.
-                Completa tu ficha y el contexto de tu serie; el equipo la revisará antes de publicar.
+                Este enlace es personal y de un solo uso. Vas a enviar una colección completa:
+                tus datos, la historia de la serie y hasta 6 fotografías. El equipo la revisa
+                antes de publicarla, así que nada se publica automáticamente.
             </p>
+
+            <!-- Guía rápida -->
+            <div class="mt-6 rounded-lg border border-zinc-700 bg-zinc-800/60 p-5">
+                <h2 class="jm-bold text-zinc-50 text-sm uppercase tracking-wide">Antes de empezar</h2>
+                <ul class="mt-3 space-y-2 jm-regular-mini text-zinc-300">
+                    <li class="flex gap-2"><span class="text-amber-600">•</span><span>Tu nombre y un email de contacto. Instagram y portafolio son opcionales.</span></li>
+                    <li class="flex gap-2"><span class="text-amber-600">•</span><span>El título y el año de la serie, y tres textos cortos: qué cuenta, cómo la hiciste y qué te inspiró.</span></li>
+                    <li class="flex gap-2"><span class="text-amber-600">•</span><span>De 1 a 6 fotos en JPG, PNG o WebP. <strong class="text-zinc-50">La primera será la portada</strong> de la tarjeta.</span></li>
+                    <li class="flex gap-2"><span class="text-amber-600">•</span><span>Unos 10 minutos. Puedes revisar todo antes de enviar.</span></li>
+                </ul>
+            </div>
             <br>
 
             <form class="rounded-lg bg-zinc-800 p-6 sm:p-8 shadow-lg shadow-zinc-950/50 space-y-10" id="form-inv" novalidate>
                 <!-- Datos de contacto -->
                 <fieldset class="space-y-5">
-                    <legend class="text-xl ns-bold text-zinc-50 pb-1">1 · Tus datos de contacto</legend>
+                    <legend class="text-xl ns-bold text-zinc-50 pb-1">1 de 3 · Sobre ti</legend>
+                    <p class="jm-regular-mini text-zinc-400">Así te acreditamos en la colección y en tu ficha de Creadores.</p>
 
                     <div>
                         <label class="block jm-regular-mini text-zinc-400 mb-1" for="nombre">Nombre completo *</label>
-                        <input class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-4 py-2.5 jm-regular text-zinc-50 focus:outline-none focus:ring-2 focus:ring-amber-600"
+                        <input autocomplete="name" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-4 py-2.5 jm-regular text-zinc-50 focus:outline-none focus:ring-2 focus:ring-amber-600"
                                id="nombre" name="nombre" placeholder="¿Cómo te llamas?" required type="text">
                     </div>
 
@@ -118,7 +162,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                         <div>
                             <label class="block jm-regular-mini text-zinc-400 mb-1" for="email">Email *</label>
-                            <input class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-4 py-2.5 jm-regular text-zinc-50 focus:outline-none focus:ring-2 focus:ring-amber-600"
+                            <input autocomplete="email" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-4 py-2.5 jm-regular text-zinc-50 focus:outline-none focus:ring-2 focus:ring-amber-600"
                                    id="email" name="email" placeholder="tu@correo.com" required type="email">
                         </div>
                         <div>
@@ -130,20 +174,22 @@
 
                     <div>
                         <label class="block jm-regular-mini text-zinc-400 mb-1" for="web">Sitio web o portafolio (opcional)</label>
-                        <input class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-4 py-2.5 jm-regular text-zinc-50 focus:outline-none focus:ring-2 focus:ring-amber-600"
+                        <input autocomplete="url" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-4 py-2.5 jm-regular text-zinc-50 focus:outline-none focus:ring-2 focus:ring-amber-600"
                                id="web" name="web" placeholder="https://…" type="url">
                     </div>
 
                     <div>
-                        <label class="block jm-regular-mini text-zinc-400 mb-1" for="bio">Sobre ti (opcional, 2–3 líneas)</label>
+                        <label class="block jm-regular-mini text-zinc-400 mb-1" for="bio">Sobre ti (opcional)</label>
                         <textarea class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-4 py-2.5 jm-regular text-zinc-50 focus:outline-none focus:ring-2 focus:ring-amber-600"
-                                  id="bio" name="bio" placeholder="Una bio corta para tu ficha en Creadores" rows="3"></textarea>
+                                  id="bio" name="bio" placeholder="Dos o tres líneas para tu ficha de Creadores" rows="3"></textarea>
+                        <p class="jm-regular-mini text-zinc-400 mt-1">Si la dejas vacía, tu ficha mostrará solo tus datos de contacto.</p>
                     </div>
                 </fieldset>
 
                 <!-- Datos de la colección -->
                 <fieldset class="space-y-5">
-                    <legend class="text-xl ns-bold text-zinc-50 pb-1">2 · Tu colección</legend>
+                    <legend class="text-xl ns-bold text-zinc-50 pb-1">2 de 3 · Sobre la colección</legend>
+                    <p class="jm-regular-mini text-zinc-400">Estos textos acompañan a tus fotos: son lo que convierte una serie en una historia.</p>
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
                         <div class="sm:col-span-2">
@@ -159,46 +205,56 @@
                     </div>
 
                     <div>
-                        <label class="block jm-regular-mini text-zinc-400 mb-1" for="narrativa">Descripción / narrativa de las fotografías *</label>
+                        <label class="block jm-regular-mini text-zinc-400 mb-1" for="narrativa">Qué cuenta la serie *</label>
                         <textarea class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-4 py-2.5 jm-regular text-zinc-50 focus:outline-none focus:ring-2 focus:ring-amber-600"
-                                  id="narrativa" name="narrativa" placeholder="De qué trata tu colección y qué cuentan tus fotos" required rows="4"></textarea>
+                                  id="narrativa" name="narrativa" placeholder="Qué historia cuentan tus fotos y qué las une" required rows="4"></textarea>
+                        <p class="jm-regular-mini text-zinc-400 mt-1">Es el texto principal de la colección. Dos o tres frases alcanzan.</p>
                     </div>
 
                     <div>
-                        <label class="block jm-regular-mini text-zinc-400 mb-1" for="tecnica">Técnica *</label>
+                        <label class="block jm-regular-mini text-zinc-400 mb-1" for="tecnica">Cómo la hiciste (técnica) *</label>
                         <textarea class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-4 py-2.5 jm-regular text-zinc-50 focus:outline-none focus:ring-2 focus:ring-amber-600"
-                                  id="tecnica" name="tecnica" placeholder="Equipo, formato, luz, edición… cómo hiciste las fotos" required rows="3"></textarea>
+                                  id="tecnica" name="tecnica" placeholder="Equipo, formato, luz, revelado o edición" required rows="3"></textarea>
                     </div>
 
                     <div>
-                        <label class="block jm-regular-mini text-zinc-400 mb-1" for="inspiracion">Inspiración *</label>
+                        <label class="block jm-regular-mini text-zinc-400 mb-1" for="inspiracion">Qué te inspiró *</label>
                         <textarea class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-4 py-2.5 jm-regular text-zinc-50 focus:outline-none focus:ring-2 focus:ring-amber-600"
-                                  id="inspiracion" name="inspiracion" placeholder="Qué te movió a hacer esta serie" required rows="3"></textarea>
+                                  id="inspiracion" name="inspiracion" placeholder="La idea, una canción, un lugar, una pregunta…" required rows="3"></textarea>
                     </div>
                 </fieldset>
 
                 <!-- Fotografías -->
                 <fieldset class="space-y-5">
-                    <legend class="text-xl ns-bold text-zinc-50 pb-1">3 · Tus fotografías</legend>
+                    <legend class="text-xl ns-bold text-zinc-50 pb-1">3 de 3 · Las fotografías</legend>
+                    <p class="jm-regular-mini text-zinc-400">
+                        Sube de 1 a 6 fotos. Se mostrarán en el orden en que las elijas:
+                        <strong class="text-zinc-50">la primera es la portada</strong>.
+                    </p>
 
                     <div>
-                        <label class="block jm-regular-mini text-zinc-400 mb-1" for="fotos">Selecciona hasta 6 fotos (JPG o PNG)</label>
+                        <label class="block jm-regular-mini text-zinc-400 mb-1" for="fotos">Fotos de la colección *</label>
                         <input accept="image/jpeg,image/png,image/webp" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-4 py-2.5 jm-regular-mini text-zinc-300 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-amber-600 file:text-zinc-950 hover:file:bg-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-600"
                                id="fotos" multiple name="fotos" type="file">
-                        <p class="jm-regular-mini text-zinc-400 mt-2">Se optimizan automáticamente en tu dispositivo antes de enviarse.</p>
+                        <p class="jm-regular-mini text-zinc-400 mt-2">Se optimizan en tu dispositivo antes de enviarse; tus originales no se modifican.</p>
                         <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 mt-3" id="vista-previa"></div>
+                        <p class="jm-regular-mini text-zinc-400 mt-2" id="contador-fotos" aria-live="polite"></p>
                         <p class="jm-regular-mini text-amber-600 mt-2" id="error-fotos" hidden></p>
                     </div>
                 </fieldset>
 
-                <p class="jm-regular-mini text-zinc-400">
-                    * Campos obligatorios. Al enviar, tu colección queda en revisión del equipo curador.
-                </p>
-
-                <button class="w-full sm:w-auto inline-block rounded-lg bg-amber-600 px-8 py-3 text-center jm-bold text-zinc-950 hover:bg-amber-500 transition disabled:opacity-50"
-                        id="boton-enviar" type="submit">
-                    Enviar para revisión
-                </button>
+                <div class="rounded-lg border border-zinc-700 p-5 space-y-3">
+                    <p class="jm-regular-mini text-zinc-300">
+                        Al enviar, tu colección queda <strong class="text-zinc-50">en revisión</strong>.
+                        No se publica automáticamente: el equipo la revisa y, si se aprueba,
+                        aparecerá en Colecciones con tu nombre.
+                    </p>
+                    <p class="jm-regular-mini text-zinc-400">* Campos obligatorios.</p>
+                    <button class="w-full sm:w-auto inline-block rounded-lg bg-amber-600 px-8 py-3 text-center jm-bold text-zinc-950 hover:bg-amber-500 transition disabled:opacity-50"
+                            id="boton-enviar" type="submit">
+                        Enviar mi colección a revisión
+                    </button>
+                </div>
             </form>
         </section>
     </div>
@@ -238,6 +294,7 @@
         let fotosSeleccionadas = []; // dataURL comprimidos
         const entradaFotos = document.getElementById("fotos");
         const vistaPrevia = document.getElementById("vista-previa");
+        const contadorFotos = document.getElementById("contador-fotos");
         const errorFotos = document.getElementById("error-fotos");
 
         async function comprimir(archivo) {
@@ -261,6 +318,31 @@
             });
         }
 
+        // La primera foto es la portada: se marca y se puede quitar del envío.
+        function renderVistaPrevia() {
+            vistaPrevia.innerHTML = fotosSeleccionadas.map((dataURL, i) => `
+                <div class="relative">
+                    <img alt="${i === 0 ? "Portada de la colección" : `Foto ${i + 1} de la colección`}"
+                         class="h-24 w-full object-cover rounded-lg" src="${dataURL}">
+                    ${i === 0
+                        ? `<span class="absolute top-1 left-1 rounded bg-amber-600 px-1.5 py-0.5 jm-regular-mini text-zinc-950">Portada</span>`
+                        : ""}
+                    <button aria-label="Quitar foto ${i + 1}" class="absolute top-1 right-1 rounded bg-zinc-950/80 px-1.5 py-0.5 jm-regular-mini text-zinc-200 hover:text-white"
+                            data-quitar="${i}" type="button">&times;</button>
+                </div>`).join("");
+
+            contadorFotos.textContent = fotosSeleccionadas.length
+                ? `${fotosSeleccionadas.length} de 6 fotos · la primera es la portada`
+                : "";
+        }
+
+        vistaPrevia.addEventListener("click", (evento) => {
+            const boton = evento.target.closest("[data-quitar]");
+            if (!boton) return;
+            fotosSeleccionadas.splice(Number(boton.dataset.quitar), 1);
+            renderVistaPrevia();
+        });
+
         entradaFotos.addEventListener("change", async () => {
             errorFotos.hidden = true;
             const archivos = Array.from(entradaFotos.files || []);
@@ -269,21 +351,22 @@
                 errorFotos.textContent = "Máximo 6 fotos por colección.";
                 errorFotos.hidden = false;
                 entradaFotos.value = "";
+                fotosSeleccionadas = [];
+                renderVistaPrevia();
                 return;
             }
             fotosSeleccionadas = [];
-            vistaPrevia.innerHTML = "";
+            renderVistaPrevia();
             for (const archivo of archivos) {
                 try {
                     const dataURL = await comprimir(archivo);
                     fotosSeleccionadas.push(dataURL);
-                    vistaPrevia.insertAdjacentHTML("beforeend",
-                        `<img alt="Foto seleccionada" class="h-24 w-full object-cover rounded-lg" src="${dataURL}">`);
                 } catch {
                     errorFotos.textContent = "Una de las fotos no se pudo leer. Prueba con JPG o PNG.";
                     errorFotos.hidden = false;
                 }
             }
+            renderVistaPrevia();
         });
 
         /* ---------- Envío del formulario ---------- */
