@@ -1,76 +1,80 @@
+<div align="center">
+
 # Openfoto
 
-Galería abierta de fotografía independiente. Donde muchos ven lugares, nosotros vemos historias.
+**Curated, invite-only open photography gallery. Where many see places, we see stories.**
 
-Demo: https://openfoto.vercel.app/
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-000000?style=flat-square&logo=vercel&logoColor=white)](https://openfoto.vercel.app/)
+[![Tailwind CSS v4](https://img.shields.io/badge/Tailwind%20CSS-v4%20Compiled-38BDF8?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Static Site](https://img.shields.io/badge/Build-Zero%20Runtime-111827?style=flat-square)](#)
+[![License](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)](LICENSE)
 
-## Páginas
+**English** · [Español](docs/README.es.md)
 
-| Página | Qué hace |
+</div>
+
+---
+
+**Live gallery:** [openfoto.vercel.app](https://openfoto.vercel.app/)
+
+## Pages
+
+| Page | Purpose |
 | --- | --- |
-| `index.html` | Portada: tarjetas y franjas de colecciones, generadas desde el arreglo de datos. |
-| `collections.html` | Todas las colecciones publicadas con su narrativa, técnica e inspiración. |
-| `creators.html` | Todos los fotógrafos que han contribuido, con su contacto y colecciones. |
-| `us.html` | Sobre el proyecto y cómo funciona la publicación por invitación. |
-| `invitacion.html` | Formulario de publicación. Solo se abre con un enlace de invitación (`?token=…`). |
-| `panel.html` | Panel del curador (uso local, no se publica): invitaciones, revisión y aprobación. |
+| `index.html` | Homepage: collection cards and editorial strips generated from the data array. |
+| `collections.html` | All published photography collections with narrative, technique, and inspiration. |
+| `creators.html` | Contributing photographers directory with contact links and collections. |
+| `us.html` | About the project and how invite-only publishing works. |
+| `invitacion.html` | Photographer submission form, accessible only via a unique invite link (`?token=…`). |
+| `panel.html` | Curator dashboard (**local-only**, never deployed publicly): invite generation, review, and approval. |
 
-## Panel del curador: solo local
+## Local-Only Curator Panel
 
-El panel vive en el repositorio pero **no se publica**:
+The curator dashboard lives in the repository but is **blocked in production**:
 
-- `vercel.json` redirige `/panel.html` (y `/panel`) a la portada en producción,
-  así que el sitio desplegado nunca lo muestra.
-- El panel no está enlazado desde ninguna página pública y lleva `noindex`.
-- En local funciona igual por HTTP (`python3 -m http.server`) que abriendo
-  `panel.html` directamente como archivo; si el navegador bloquea el
-  almacenamiento en `file://`, hay respaldo en memoria para la sesión.
+- `vercel.json` redirects `/panel.html` (and `/panel`) to the homepage in production.
+- It is unlinked from all public pages and carries `noindex`.
+- Runs locally over HTTP (`python3 -m http.server`) or directly via `file://` (with an in-memory fallback if storage is restricted).
 
-## Cómo se publica (por invitación)
+## Invite-Only Publishing Workflow
 
-Nadie puede publicar por su cuenta: el curador genera un enlace único y se lo
-envía al fotógrafo.
+1. **Generate an invite (local):** Open `panel.html` locally, click *Generate invite*, and send the unique link to the photographer.
+2. **Submit collection:** The photographer fills in their bio, story, technique, inspiration, and up to 6 photos (optimized client-side).
+3. **Review (local):** Submissions appear as pending in `panel.html`; approving previews them in Collections and Creators locally.
+4. **Publish permanently:** Export the JSON from the panel, append it to the `fotografos` array in `src/data.js`, and commit to publish for everyone.
 
-1. **Generar invitación (local)** — abre `panel.html` en tu máquina y pulsa
-   *Generar invitación*; copia el enlace y envíaselo al fotógrafo.
-2. **El fotógrafo completa el formulario** — datos de contacto, colección,
-   descripción de las fotografías, técnica e inspiración, y hasta 6 fotos
-   (se optimizan en su propio dispositivo).
-3. **Revisión (local)** — el envío queda pendiente en `panel.html`; al
-   aprobarlo aparece en Colecciones y Creadores de tu navegador.
-4. **Publicación permanente** — exporta el JSON desde el panel y añádelo al
-   arreglo `fotografos` de `src/data.js`; al subirlo al repo se publica para todos.
+## Zero-Database Architecture
 
-## Datos sin base de datos
+- `src/data.js` — Canonical dataset of published photographers, collections, and images. Editing this file publishes to the site.
+- `src/store.js` — Browser local storage layer backing curator invites, pending submissions, and approvals.
 
-Mientras no exista backend, todo vive en dos capas:
+## Structure
 
-- `src/data.js` — el arreglo con los fotógrafos, colecciones y fotos publicadas de forma
-  permanente. Editar este archivo es publicar.
-- `src/store.js` — almacenamiento local del navegador para invitaciones generadas, envíos
-  pendientes y aprobaciones.
-
-## Estructura
-
-```
+```text
+Openfoto/
 ├── index.html / collections.html / creators.html / us.html
-├── invitacion.html          # formulario por invitación
-├── panel.html               # panel del curador (solo local)
-├── vercel.json              # bloquea /panel.html en producción
+├── invitacion.html          # Invite-only submission form
+├── panel.html               # Local curator dashboard
+├── vercel.json              # Redirects /panel.html in production
 └── src/
-    ├── data.js              # arreglo de fotógrafos y colecciones
-    ├── store.js             # almacenamiento local (sustituto de BD)
-    ├── main.js              # UI compartida: nav, modales, tarjetas
-    ├── styles.css           # fuente de estilos (Tailwind v4)
-    ├── stylesTW.css         # estilos compilados (build completo, sin CDN)
-    └── img/                 # fotografías optimizadas (máx. 1600 px) y favicon
+    ├── data.js              # Published photographers & collections
+    ├── store.js             # Local storage persistence
+    ├── main.js              # Shared UI: navigation, modals, cards
+    ├── styles.css           # Tailwind v4 source styles
+    ├── stylesTW.css         # Pre-compiled CSS (zero CDN dependency)
+    └── img/                 # Optimized photography (max 1600px) & favicon
 ```
 
-## Stack
+## Running Locally
 
-HTML + Tailwind v4 compilado (`src/stylesTW.css` incluye todas las clases del
-sitio: el build se generó escaneando todas las páginas, sin depender de ningún
-CDN). Tipografías JetBrains Mono y Noto Serif desde Google Fonts, con fallback
-de sistema si no hay red. Sin build: abre `index.html` y listo.
+No build step required — open `index.html` directly or serve locally:
 
-Hecho con ❤️ por @Lott_Campuzano.
+```bash
+git clone https://github.com/Lott-Campuzano/Openfoto.git
+cd Openfoto
+python3 -m http.server 8080
+```
+
+## License
+
+MIT © 2026 [Lott Campuzano](https://github.com/Lott-Campuzano)
