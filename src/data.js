@@ -1,18 +1,12 @@
 /* ==========================================================================
-   Openfoto — Datos del proyecto
+   Hiperfoco — Datos de respaldo sin conexión
    --------------------------------------------------------------------------
-   Mientras Openfoto no tenga base de datos, todo vive en este arreglo.
-   Para publicar a un fotógrafo nuevo de forma permanente, añade su objeto
-   aquí (o usa el panel del curador, que te da el JSON listo para pegar).
+   En producción los fotógrafos y colecciones se leen en vivo desde Supabase
+   (`hiperfoco_creators` y `hiperfoco_collections`). Este arreglo sirve como
+   respaldo local si el navegador no tiene acceso a la red.
    ========================================================================== */
 
-const OPENFOTO = {
-  /* ------------------------------------------------------------------
-     Fotógrafos y colecciones.
-     Cada autor puede tener varias colecciones; cada colección
-     documenta su narrativa, técnica e inspiración.
-     Las fotos pueden ser rutas locales (./src/img/...) o URLs.
-     ------------------------------------------------------------------ */
+const HIPERFOCO = {
   fotografos: [
     {
       id: "guillermo-aguirre",
@@ -41,6 +35,7 @@ const OPENFOTO = {
           id: "un-dia-a-la-vez",
           titulo: "Un día a la vez",
           anio: 2024,
+          featured: true,
           narrativa: "Todos los días cruzamos las mismas calles y los mismos lugares, irónicamente decimos que \"todo ha cambiado\". Esta serie es un ejercicio de atención: volver una y otra vez al mismo punto, a distinta hora, hasta que lo cotidiano se revela distinto y la ciudad empieza a contar lo que nadie mira.",
           tecnica: "Fotografía de calle en serie: la misma esquina fotografiada a distintas horas y días, siempre con el mismo encuadre en 35 mm. Luz natural, sin retoque de color.",
           inspiracion: "La costumbre de pasar de largo. Quise demostrar que ningún día es igual al anterior aunque el mapa diga lo contrario.",
@@ -67,13 +62,12 @@ const OPENFOTO = {
           id: "10-dias",
           titulo: "10 días",
           anio: 2025,
+          featured: true,
           narrativa: "Un experimento de urgencia: fotografiar sin descanso durante diez días seguidos, uno por cada canción que hizo falta para sostener el ánimo. El resultado es un diario visual de lo que pasa cuando la disciplina y la emoción se obligan a convivir.",
           tecnica: "Una foto diaria, sin edición posterior más que el recorte. Calendario fijo, sin excepciones: lo que el día dio, eso quedó.",
           inspiracion: "Me inspiré en Fred Again.., si él pudo hacer un álbum en 10 días. ¿Por qué yo no una colección?",
           portada: "./src/img/20250406_175626.jpg",
-          fotos: [
-            "./src/img/20250406_175626.jpg"
-          ]
+          fotos: ["./src/img/20250406_175626.jpg"]
         }
       ]
     },
@@ -81,7 +75,7 @@ const OPENFOTO = {
       id: "lott-campuzano",
       nombre: "Lott Campuzano",
       alias: "Lott",
-      bio: "Creador de Openfoto y fotógrafo amateur de lo improbable: luz rara, reflejos, y todo aquello que la cámara ve antes que el ojo.",
+      bio: "Creador de Hiperfoco y fotógrafo amateur de lo improbable: luz rara, reflejos, y todo aquello que la cámara ve antes que el ojo.",
       email: "lott.campuzano@example.com",
       web: "",
       instagram: "Lott_Campuzano",
@@ -94,9 +88,7 @@ const OPENFOTO = {
           tecnica: "Larga exposición nocturna y experimentos con reflejos. Procesado mínimo: lo importante es lo que ya estaba enfrente del lente.",
           inspiracion: "Mi amor por la ciencia no me permitía creer, pero la ciencia sabía algo que yo no.",
           portada: "./src/img/20250405_182436 (2).jpg",
-          fotos: [
-            "./src/img/20250405_182436 (2).jpg"
-          ]
+          fotos: ["./src/img/20250405_182436 (2).jpg"]
         }
       ]
     },
@@ -117,23 +109,9 @@ const OPENFOTO = {
           tecnica: "Retrato con luz de ventana, film y digital mezclados. Sin posing: la cámara entra cuando el silencio ya se hizo costumbre.",
           inspiracion: "Estas no son solo fotografías, son la historia de quien no pudo contarla.",
           portada: "./src/img/20240920_115804.jpg",
-          fotos: [
-            "./src/img/20240920_115804.jpg"
-          ]
+          fotos: ["./src/img/20240920_115804.jpg"]
         }
       ]
     }
-  ],
-
-  /* ------------------------------------------------------------------
-     Invitaciones.
-     Openfoto es por invitación: nadie puede publicar por su cuenta.
-     El curador genera un enlace (panel.html) y se lo envía al
-     fotógrafo; el enlace abre el formulario (invitacion.html?token=...).
-     Los tokens listados aquí funcionan siempre que sigan activos.
-     Los generados desde el panel se guardan en localStorage.
-     ------------------------------------------------------------------ */
-  invitaciones: [
-    { token: "OPENFOTO-PILOTO-01", activo: true }
   ]
 };
