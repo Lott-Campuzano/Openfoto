@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Centro de ayuda y solución de problemas de Hiperfoco: inicio rápido, invitaciones, modales móviles, Vercel + Supabase y contacto oficial." name="description">
+    <link href="./src/stylesTW.css" rel="stylesheet">
+    <link href="./src/hiperfoco.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Noto+Serif:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link href="./src/img/favicon.svg" rel="icon" type="image/svg+xml">
+    <title>Ayuda y solución de problemas — Hiperfoco</title>
+</head>
+<body class="hf-help-body">
+<header class="hf-help-header">
+    <nav aria-label="Navegación principal" class="hf-help-nav">
+        <a class="hf-help-brand" href="./index.html">Hiperfoco</a>
+        <div class="hf-help-nav-links">
+            <a href="./collections.html">Colecciones</a>
+            <a href="./creators.html">Creadores</a>
+            <a href="./us.html">Nosotros</a>
+            <a href="./invitacion.html">Invitación</a>
+            <a href="./ayuda.html" aria-current="page">Ayuda</a>
+        </div>
+    </nav>
+</header>
+
+<main class="hf-help-main">
+    <section class="hf-help-hero">
+        <p class="hf-help-kicker">Autoservicio · Archivo fotográfico por invitación</p>
+        <h1>Ayuda y solución de problemas</h1>
+        <p class="hf-help-lead">Guía para correr Hiperfoco en local, entender el retiro automático de colecciones demo, resolver modales en móvil/tablet y contactar por los únicos canales oficiales.</p>
+        <div class="hf-help-pills">
+            <a href="#primeros-pasos">Primeros pasos</a>
+            <a href="#problemas">Problemas y soluciones</a>
+            <a href="#autodiagnostico">Autodiagnóstico</a>
+            <a href="#contacto">Contacto oficial</a>
+            <a href="https://github.com/Lott-Campuzano/hiperfoco/blob/main/docs/DOCUMENTACION.md" target="_blank" rel="noopener noreferrer">Manual completo ↗</a>
+        </div>
+    </section>
+
+    <section class="hf-help-section" id="primeros-pasos">
+        <h2>Primeros pasos (Getting Started)</h2>
+        <pre class="hf-help-code"><code>git clone https://github.com/Lott-Campuzano/hiperfoco.git
+cd hiperfoco
+python3 -m http.server 4173</code></pre>
+    </section>
+
+    <section class="hf-help-section" id="problemas">
+        <h2>Problemas comunes y soluciones</h2>
+        <div class="hf-help-toolbar">
+            <label class="hf-sr-only" for="help-filter">Filtrar problemas de Hiperfoco</label>
+            <input id="help-filter" class="hf-help-search" type="search" placeholder="Filtrar: modal, móvil, demo, invitación, panel, Vercel, Supabase…" autocomplete="off">
+            <button id="help-clear" class="hf-help-btn" type="button">Limpiar</button>
+            <p id="help-count" class="hf-help-count" aria-live="polite">6 soluciones disponibles</p>
+        </div>
+        <div class="hf-help-list">
+            <details class="hf-help-item" data-help-item open>
+                <summary>El modal de fotografía no se ajusta bien en móvil o tablet</summary>
+                <div class="hf-help-item-body"><p>Realiza una recarga forzada (<code>Ctrl+Shift+R</code> / <code>Cmd+Shift+R</code>) para cargar la versión actual de <code>src/hiperfoco.css</code> con scroll interno y cierre táctil accesible.</p></div>
+            </details>
+            <details class="hf-help-item" data-help-item>
+                <summary>Siguen apareciendo colecciones demo</summary>
+                <div class="hf-help-item-body"><p>Las colecciones demo son temporales mientras no existan colecciones reales aprobadas en Supabase. Desaparecen automáticamente al aprobar la primera serie en <code>panel.html</code>.</p></div>
+            </details>
+            <details class="hf-help-item" data-help-item>
+                <summary>Mi código de invitación marca inválido o usado</summary>
+                <div class="hf-help-item-body"><p>Los códigos son de uso único y pueden expirar. Solicita uno nuevo desde <code>panel.html</code> o por los canales oficiales.</p></div>
+            </details>
+            <details class="hf-help-item" data-help-item>
+                <summary>No puedo iniciar sesión o aprobar en <code>panel.html</code></summary>
+                <div class="hf-help-item-body"><p>Comprueba tu cuenta admin en Supabase Auth, permisos RLS y revisa la consola del navegador (<code>F12</code>) por errores <code>401/403</code>.</p></div>
+            </details>
+            <details class="hf-help-item" data-help-item>
+                <summary>Las imágenes no cargan al abrir con <code>file://</code></summary>
+                <div class="hf-help-item-body"><p>Usa un servidor local (<code>python3 -m http.server 4173</code>) y abre <code>http://localhost:4173</code>.</p></div>
+            </details>
+            <details class="hf-help-item" data-help-item>
+                <summary>Los cambios de variables en Vercel no surten efecto</summary>
+                <div class="hf-help-item-body"><p>Ejecuta un <strong>Redeploy</strong> en Vercel después de actualizar Environment Variables.</p></div>
+            </details>
+        </div>
+        <p id="help-empty" class="hf-help-empty" hidden>No hay coincidencias con ese filtro. Prueba otro término o abre un Issue en GitHub.</p>
+    </section>
+
+    <section class="hf-help-section" id="autodiagnostico">
+        <h2>Checklist de autodiagnóstico</h2>
+        <ol class="hf-help-checklist">
+            <li>Abre el sitio en <code>http://localhost:4173</code> o <code>https://openfoto.vercel.app/</code>.</li>
+            <li>Haz recarga forzada si notas estilos antiguos en modales.</li>
+            <li>Revisa errores de red/RLS en DevTools → Console.</li>
+            <li>Haz Redeploy en Vercel tras cambiar variables de entorno.</li>
+            <li>Confirma que el código de invitación siga vigente.</li>
+        </ol>
+    </section>
+
+    <section class="hf-help-section" id="contacto">
+        <h2>Contacto oficial</h2>
+        <p class="hf-help-muted">Los únicos medios de contacto oficiales de Hiperfoco son GitHub Issues y correo electrónico.</p>
+        <div class="hf-help-contact-grid">
+            <article class="hf-help-card">
+                <h3>Abrir un Issue en GitHub</h3>
+                <p>Reporta errores visuales, fallos de modales o mejoras del archivo.</p>
+                <a class="hf-help-cta" href="https://github.com/Lott-Campuzano/hiperfoco/issues/new" target="_blank" rel="noopener noreferrer">Abrir Issue ↗</a>
+            </article>
+            <article class="hf-help-card">
+                <h3>Escribir por correo</h3>
+                <p>Contacto directo para consultas privadas o solicitudes de invitación.</p>
+                <a class="hf-help-cta hf-help-cta--ghost" href="mailto:lott-campuzano@proton.me?subject=%5Bhiperfoco%5D%20Ayuda">lott-campuzano@proton.me</a>
+            </article>
+        </div>
+    </section>
+</main>
+
+<footer class="hf-help-footer">
+    <p>Hiperfoco · Archivo comunitario de fotografía independiente</p>
+    <nav aria-label="Enlaces del pie" class="hf-help-footer-links">
+        <a href="./index.html">Inicio</a>
+        <a href="./collections.html">Colecciones</a>
+        <a href="./creators.html">Creadores</a>
+        <a href="./invitacion.html">Invitación</a>
+        <a href="./panel.html">Curaduría</a>
+        <a href="./ayuda.html" aria-current="page">Ayuda</a>
+        <a href="https://github.com/Lott-Campuzano/hiperfoco/issues/new" target="_blank" rel="noopener noreferrer">Abrir Issue</a>
+        <a href="mailto:lott-campuzano@proton.me">lott-campuzano@proton.me</a>
+    </nav>
+    <p class="hf-signature">Hecho con &lt;3 por <a href="https://lott-campuzano.vercel.app/" target="_blank" rel="noopener noreferrer">Lott Campuzano</a></p>
+</footer>
+
+<script src="./src/help.js" defer></script>
+</body>
+</html>

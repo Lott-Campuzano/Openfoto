@@ -63,6 +63,14 @@ python3 -m http.server 8000
 ---
 
 <a id="español"></a>
+### Documentation & Help
+
+- **Full manual (Getting Started → Troubleshooting):** [`docs/DOCUMENTACION.md`](docs/DOCUMENTACION.md)
+- **Interactive Help page:** <https://openfoto.vercel.app/ayuda.html>
+- **Contact (only official channels):**
+  - Open a GitHub Issue: <https://github.com/Lott-Campuzano/hiperfoco/issues/new>
+  - Email: <mailto:lott-campuzano@proton.me> (`lott-campuzano@proton.me`)
+
 ## Español
 
 **Hiperfoco** (anteriormente *Openfoto*) es una galería comunitaria de fotografía independiente por invitación desplegada sobre **Vercel + Supabase**. Donde muchos ven lugares, nosotros vemos historias. Sin algoritmos ni muro de ruido: cada colección se publica con su narrativa, técnica e inspiración.
@@ -107,3 +115,11 @@ python3 -m http.server 8000
 ```
 
 Hecho con &lt;3 por [Lott Campuzano](https://lott-campuzano.vercel.app/).
+
+### Documentación y Ayuda
+
+- **Manual completo (Getting Started → Problemas y soluciones):** [`docs/DOCUMENTACION.md`](docs/DOCUMENTACION.md)
+- **Página de ayuda interactiva:** <https://openfoto.vercel.app/ayuda.html>
+- **Contacto (únicos medios oficiales):**
+  - Abrir un Issue en GitHub: <https://github.com/Lott-Campuzano/hiperfoco/issues/new>
+  - Correo electrónico: <mailto:lott-campuzano@proton.me> (`lott-campuzano@proton.me`)
