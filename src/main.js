@@ -1,12 +1,9 @@
 /* ==========================================================================
-   Openfoto — UI compartida
+   Hiperfoco — UI compartida
    --------------------------------------------------------------------------
-   Navegación móvil, modales y render de tarjetas a partir del arreglo
-   de fotógrafos (src/data.js + src/store.js). Todas las páginas usan
-   este archivo, así que el contenido vive en un solo lugar.
+   Navegación móvil, modales y render de colecciones/creadores cargados en
+   vivo desde Supabase (con respaldo local automático).
    ========================================================================== */
-
-/* ---------- Utilidades ---------- */
 
 function esc(texto) {
   return String(texto ?? "")
@@ -15,6 +12,18 @@ function esc(texto) {
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#039;");
+}
+
+function safeUrl(value) {
+  const s = String(value || "").trim();
+  if (!s) return "";
+  if (s.startsWith("./") || s.startsWith("src/")) return s;
+  try {
+    const u = new URL(s, window.location.href);
+    return u.protocol === "http:" || u.protocol === "https:" ? u.href : "";
+  } catch {
+    return "";
+  }
 }
 
 function slug(texto) {
@@ -41,15 +50,18 @@ document.addEventListener("DOMContentLoaded", () => {
 /* ---------- Modales ---------- */
 
 function abrirModalHTML(html) {
-  const overlay = document.getElementById("openfoto-modal");
-  document.getElementById("openfoto-modal-contenido").innerHTML = html;
+  const overlay = document.getElementById("hiperfoco-modal");
+  const body = document.getElementById("hiperfoco-modal-contenido");
+  if (!overlay || !body) return;
+  body.innerHTML = html;
   overlay.classList.remove("hidden");
   overlay.classList.add("flex");
   document.body.style.overflow = "hidden";
 }
 
 function cerrarModal() {
-  const overlay = document.getElementById("openfoto-modal");
+  const overlay = document.getElementById("hiperfoco-modal");
+  if (!overlay) return;
   overlay.classList.add("hidden");
   overlay.classList.remove("flex");
   document.body.style.overflow = "";
@@ -59,14 +71,19 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") cerrarModal();
 });
 
-/* ---------- Índice de colecciones (por página) ---------- */
+document.addEventListener("click", (e) => {
+  const overlay = document.getElementById("hiperfoco-modal");
+  if (overlay && e.target === overlay) cerrarModal();
+});
 
-let INDICE_COLECCIONES = {}; // id -> { coleccion, autor }
+/* ---------- Índice de colecciones ---------- */
+
+let INDICE_COLECCIONES = {};
 
 function registrarColecciones(fotografos) {
   INDICE_COLECCIONES = {};
-  fotografos.forEach(autor => {
-    autor.colecciones.forEach(col => {
+  fotografos.forEach((autor) => {
+    (autor.colecciones || []).forEach((col) => {
       INDICE_COLECCIONES[col.id] = { coleccion: col, autor };
     });
   });
@@ -79,16 +96,18 @@ function abrirColeccion(id) {
 
   const galeria = (col.fotos && col.fotos.length ? col.fotos : [col.portada])
     .map((src, i) => `
-      <div class="group relative flex h-48 items-end overflow-hidden rounded-lg bg-gray-100 shadow-lg md:col-span-2 md:h-80">
-        <img alt="${esc(col.titulo)} — imagen ${i + 1}" class="h-full w-full object-cover rounded-lg shadow-md" loading="lazy" decoding="async" src="${esc(src)}">
-      </div>`)
+      <a href="${esc(safeUrl(src))}" target="_blank" rel="noopener noreferrer"
+         class="group relative flex h-48 items-end overflow-hidden rounded-lg bg-zinc-900 shadow-lg md:col-span-2 md:h-80">
+        <img alt="${esc(col.titulo)} — imagen ${i + 1}" class="h-full w-full object-cover rounded-lg shadow-md" loading="lazy" decoding="async" src="${esc(safeUrl(src))}">
+      </a>`)
     .join("");
 
+  const webUrl = safeUrl(autor.web);
   const contacto = `
     <h3 class="text-zinc-50 text-xl ns-bold mb-2">Contacto del autor:</h3>
-    <p class="jm-regular text-zinc-50 mb-2"><strong>Email:</strong> ${esc(autor.email)}</p>
-    ${autor.web ? `<p class="jm-regular text-zinc-50 mb-2"><strong>Sitio web:</strong> <a class="text-amber-600 underline hover:text-amber-500" href="${esc(autor.web)}" target="_blank" rel="noopener">${esc(autor.web.replace(/^https?:\/\//, ""))}</a></p>` : ""}
-    ${autor.instagram ? `<p class="jm-regular text-zinc-50 mb-2"><strong>Redes sociales:</strong> <a class="text-amber-600 underline hover:text-amber-500" href="https://instagram.com/${esc(autor.instagram)}" target="_blank" rel="noopener">@${esc(autor.instagram)}</a></p>` : ""}`;
+    ${autor.email ? `<p class="jm-regular text-zinc-50 mb-2"><strong>Email:</strong> ${esc(autor.email)}</p>` : ""}
+    ${webUrl ? `<p class="jm-regular text-zinc-50 mb-2"><strong>Sitio web:</strong> <a class="text-amber-600 underline hover:text-amber-500" href="${esc(webUrl)}" target="_blank" rel="noopener noreferrer">${esc(webUrl.replace(/^https?:\/\//, ""))}</a></p>` : ""}
+    ${autor.instagram ? `<p class="jm-regular text-zinc-50 mb-2"><strong>Instagram:</strong> <a class="text-amber-600 underline hover:text-amber-500" href="https://instagram.com/${esc(autor.instagram)}" target="_blank" rel="noopener noreferrer">@${esc(autor.instagram)}</a></p>` : ""}`;
 
   abrirModalHTML(`
     <button class="text-zinc-50 hover:text-white float-right text-xl font-bold" onclick="cerrarModal()" aria-label="Cerrar">&times;</button>
@@ -108,7 +127,6 @@ function abrirColeccion(id) {
 
 /* ---------- Componentes ---------- */
 
-// Tarjeta de colección (mismo lenguaje visual que el diseño original)
 function tarjetaColeccion(col, autor) {
   return `
     <button class="relative text-left w-full" onclick="abrirColeccion('${esc(col.id)}')" aria-label="Ver colección ${esc(col.titulo)}">
@@ -124,20 +142,18 @@ function tarjetaColeccion(col, autor) {
           </div>
         </div>
         <img class="w-full h-48 sm:h-64 md:h-80 object-cover rounded-lg" loading="lazy" decoding="async"
-             src="${esc(col.portada)}" alt="Colección ${esc(col.titulo)} de ${esc(autor.nombre)}">
+             src="${esc(safeUrl(col.portada))}" alt="Colección ${esc(col.titulo)} de ${esc(autor.nombre)}">
       </div>
     </button>`;
 }
 
-// Bloque ancho de "historias" (la franja que ya existía en el índice),
-// con el mismo patrón de mosaico del diseño: 2 columnas, 1, 1, 2…
 function bloqueHistoria(col, autor) {
-  const fotos = (col.fotos.length ? col.fotos : [col.portada]).slice(0, 4);
+  const fotos = (col.fotos && col.fotos.length ? col.fotos : [col.portada]).slice(0, 4);
   const celdas = fotos.map((src, i) => {
     const ancho = (i % 4 === 0 || i % 4 === 3) ? "md:col-span-2" : "";
     return `
-    <div class="group relative flex h-48 items-end overflow-hidden rounded-lg bg-gray-100 shadow-lg ${ancho} md:h-80 shadow-zinc-800">
-      <img alt="${esc(col.titulo)} — foto ${i + 1}" class="absolute inset-0 h-full w-full object-cover object-center" loading="lazy" decoding="async" src="${esc(src)}">
+    <div class="group relative flex h-48 items-end overflow-hidden rounded-lg bg-zinc-900 shadow-lg ${ancho} md:h-80 shadow-zinc-800">
+      <img alt="${esc(col.titulo)} — foto ${i + 1}" class="absolute inset-0 h-full w-full object-cover object-center" loading="lazy" decoding="async" src="${esc(safeUrl(src))}">
     </div>`;
   }).join("");
 
@@ -155,12 +171,12 @@ function bloqueHistoria(col, autor) {
     </div>`;
 }
 
-// Tarjeta de creador (para creators.html)
 function tarjetaCreador(autor) {
-  const iniciales = autor.nombre.split(" ").map(p => p[0]).slice(0, 2).join("").toUpperCase();
-  const chips = autor.colecciones.map(col => `
+  const iniciales = autor.nombre.split(" ").map((p) => p[0]).slice(0, 2).join("").toUpperCase();
+  const chips = (autor.colecciones || []).map((col) => `
     <button class="rounded-full border border-zinc-600 bg-zinc-800 px-3 py-1 jm-regular-mini text-zinc-300 hover:text-amber-500 hover:border-amber-600 transition"
             onclick="abrirColeccion('${esc(col.id)}')">${esc(col.titulo)}</button>`).join("");
+  const webUrl = safeUrl(autor.web);
 
   return `
     <article class="rounded-lg bg-zinc-800 p-6 shadow-lg shadow-zinc-950/50 flex flex-col gap-4">
@@ -173,19 +189,18 @@ function tarjetaCreador(autor) {
       </div>
       <p class="ns-light text-zinc-300 text-sm leading-relaxed">${esc(autor.bio)}</p>
       <div class="jm-regular-mini text-zinc-400 space-y-1">
-        <p><strong class="text-zinc-50">Contacto:</strong> ${esc(autor.email)}</p>
-        ${autor.web ? `<p><a class="text-amber-600 underline hover:text-amber-500" href="${esc(autor.web)}" target="_blank" rel="noopener">${esc(autor.web.replace(/^https?:\/\//, ""))}</a></p>` : ""}
-        ${autor.instagram ? `<p><a class="text-amber-600 underline hover:text-amber-500" href="https://instagram.com/${esc(autor.instagram)}" target="_blank" rel="noopener">@${esc(autor.instagram)}</a></p>` : ""}
+        ${autor.email ? `<p><strong class="text-zinc-50">Contacto:</strong> ${esc(autor.email)}</p>` : ""}
+        ${webUrl ? `<p><a class="text-amber-600 underline hover:text-amber-500" href="${esc(webUrl)}" target="_blank" rel="noopener noreferrer">${esc(webUrl.replace(/^https?:\/\//, ""))}</a></p>` : ""}
+        ${autor.instagram ? `<p><a class="text-amber-600 underline hover:text-amber-500" href="https://instagram.com/${esc(autor.instagram)}" target="_blank" rel="noopener noreferrer">@${esc(autor.instagram)}</a></p>` : ""}
       </div>
       <div class="flex flex-wrap gap-2 pt-1">${chips}</div>
     </article>`;
 }
 
-/* ---------- Carga inicial ---------- */
+/* ---------- Carga inicial desde Supabase ---------- */
 
-// Fusiona data.js con lo aprobado en localStorage y deja el índice listo.
-function cargarFotografos() {
-  const todos = ALMACEN.todosLosFotografos();
-  registrarColecciones(todos);
-  return todos;
+async function cargarFotografos() {
+  const { photographers } = await HIPERFOCO_API.fetchPhotographers();
+  registrarColecciones(photographers);
+  return photographers;
 }

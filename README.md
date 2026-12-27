@@ -1,76 +1,81 @@
-# Openfoto
+<div align="center">
 
-Galería abierta de fotografía independiente. Donde muchos ven lugares, nosotros vemos historias.
+# Hiperfoco
 
-Demo: https://openfoto.vercel.app/
+**An invite-only independent photography community gallery.**  
+Where many see places, we see stories. Formerly *Openfoto* — now connected live to Supabase (PostgreSQL, Storage, and Edge Functions) with an authenticated curator panel.
 
-## Páginas
+[![Live Site](https://img.shields.io/badge/Live-Hiperfoco-d97706?style=flat-square)](https://openfoto.vercel.app/)
+[![Backend](https://img.shields.io/badge/Backend-Supabase-3ecf8e?style=flat-square&logo=supabase&logoColor=white)](https://supabase.com/)
+[![Stack](https://img.shields.io/badge/Stack-HTML%20%2F%20Tailwind%20v4%20%2F%20JS-18181b?style=flat-square)](#)
+[![License](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)](LICENSE)
+
+**[English](#english)** · **[Español](#español)**
+
+</div>
+
+---
+
+<a id="english"></a>
+## English
+
+**Hiperfoco** is a curated independent photography gallery where every collection arrives by invitation and is published with full narrative, technical notes, and inspiration. No algorithms, no open upload wall, and no social noise.
+
+### Pages
+
+| Page | What it does |
+| --- | --- |
+| `index.html` | Front page showcasing published photography collections and featured visual story strips loaded live from Supabase. |
+| `collections.html` | Full archive of published series with narrative, technique, inspiration, and lightbox viewer. |
+| `creators.html` | Directory of independent photographers with bio, contact links, and collection chips. |
+| `us.html` | Curatorial manifesto and how the invite-only flow works. |
+| `invitacion.html` | Invite-only submission form (`?token=HIPERFOCO-XXXX-XXXX`). Verifies the token server-side, optimizes and uploads photos to Supabase Storage, and atomically consumes the token upon submission. |
+| `panel.html` | Live curator admin panel (`/panel` or `/admin`) protected by server-side PBKDF2-SHA256 passcode verification + HMAC-SHA256 session tokens: generate/revoke invite links, approve or reject pending collections, publish/edit series directly, manage photographers, view audit logs, and rotate the admin password. |
+
+### Architecture & Security
+
+- **Frontend:** Static HTML + precompiled Tailwind v4 (`src/stylesTW.css`) + darkroom panel styles (`src/hiperfoco.css`) + vanilla JavaScript (`src/supabase-client.js`, `src/main.js`, `src/panel.js`). Zero build step required.
+- **Database (`Supabase`):** Dedicated `hiperfoco_creators`, `hiperfoco_collections`, `hiperfoco_invites`, `hiperfoco_submissions`, and `hiperfoco_audit_logs` tables with Row-Level Security (RLS). Public clients only hold read-only `SELECT` access to published collections and active creators; private tables deny all direct public access.
+- **Storage & Edge Function:** Public read-only `hiperfoco` Storage bucket; all image uploads and mutations flow through the `community-api` Edge Function with strict MIME/size checks and IP rate limiting on admin login.
+- **Offline Fallback:** If offline, the public gallery falls back gracefully to `src/data.js`.
+
+### Local Development
+
+```bash
+python3 -m http.server 8000
+# Open http://localhost:8000
+```
+
+---
+
+<a id="español"></a>
+## Español
+
+**Hiperfoco** (anteriormente *Openfoto*) es una galería comunitaria de fotografía independiente por invitación. Donde muchos ven lugares, nosotros vemos historias. Sin algoritmos ni muro de ruido: cada colección se publica con su narrativa, técnica e inspiración.
+
+### Páginas
 
 | Página | Qué hace |
 | --- | --- |
-| `index.html` | Portada: tarjetas y franjas de colecciones, generadas desde el arreglo de datos. |
-| `collections.html` | Todas las colecciones publicadas con su narrativa, técnica e inspiración. |
-| `creators.html` | Todos los fotógrafos que han contribuido, con su contacto y colecciones. |
-| `us.html` | Sobre el proyecto y cómo funciona la publicación por invitación. |
-| `invitacion.html` | Formulario de publicación. Solo se abre con un enlace de invitación (`?token=…`). |
-| `panel.html` | Panel del curador (uso local, no se publica): invitaciones, revisión y aprobación. |
+| `index.html` | Portada con tarjetas de colecciones y franjas de historias destacadas cargadas en vivo desde Supabase. |
+| `collections.html` | Archivo completo de colecciones publicadas con su narrativa, técnica, inspiración y visor de galería. |
+| `creators.html` | Directorio de fotógrafos independientes con biografía, contacto y acceso a sus series. |
+| `us.html` | Manifiesto editorial y explicación del proceso de publicación por invitación. |
+| `invitacion.html` | Formulario por invitación (`?token=HIPERFOCO-XXXX-XXXX`). Valida el código en el servidor, optimiza y sube las fotos a Supabase Storage y consume la invitación de forma atómica al enviar. |
+| `panel.html` | Panel del curador en vivo (`/panel` o `/admin`) protegido por clave verificada server-side (PBKDF2-SHA256 + sesión HMAC-SHA256): generar/revocar invitaciones, revisar y aprobar/rechazar entregas, publicar y editar colecciones, gestionar fotógrafos, consultar auditoría y cambiar la clave de administrador. |
 
-## Panel del curador: solo local
+### Arquitectura y seguridad
 
-El panel vive en el repositorio pero **no se publica**:
+- **Frontend:** HTML estático + Tailwind v4 compilado (`src/stylesTW.css`) + estilos del panel (`src/hiperfoco.css`) + JavaScript vainilla (`src/supabase-client.js`, `src/main.js`, `src/panel.js`). Sin paso de build.
+- **Base de datos (`Supabase`):** Tablas `hiperfoco_creators`, `hiperfoco_collections`, `hiperfoco_invites`, `hiperfoco_submissions` y `hiperfoco_audit_logs` con Row-Level Security (RLS) estricto. Solo las colecciones publicadas y creadores activos son legibles por el cliente público; el resto bloquea acceso directo.
+- **Almacenamiento y Edge Function:** Bucket `hiperfoco` con lectura pública; las subidas y escrituras pasan por la Edge Function `community-api` con validación de tipo MIME, límite de 10 MB y rate limiting por IP en el login.
+- **Respaldo sin conexión:** Si no hay red, la galería usa los datos de respaldo en `src/data.js`.
 
-- `vercel.json` redirige `/panel.html` (y `/panel`) a la portada en producción,
-  así que el sitio desplegado nunca lo muestra.
-- El panel no está enlazado desde ninguna página pública y lleva `noindex`.
-- En local funciona igual por HTTP (`python3 -m http.server`) que abriendo
-  `panel.html` directamente como archivo; si el navegador bloquea el
-  almacenamiento en `file://`, hay respaldo en memoria para la sesión.
+### Desarrollo local
 
-## Cómo se publica (por invitación)
-
-Nadie puede publicar por su cuenta: el curador genera un enlace único y se lo
-envía al fotógrafo.
-
-1. **Generar invitación (local)** — abre `panel.html` en tu máquina y pulsa
-   *Generar invitación*; copia el enlace y envíaselo al fotógrafo.
-2. **El fotógrafo completa el formulario** — datos de contacto, colección,
-   descripción de las fotografías, técnica e inspiración, y hasta 6 fotos
-   (se optimizan en su propio dispositivo).
-3. **Revisión (local)** — el envío queda pendiente en `panel.html`; al
-   aprobarlo aparece en Colecciones y Creadores de tu navegador.
-4. **Publicación permanente** — exporta el JSON desde el panel y añádelo al
-   arreglo `fotografos` de `src/data.js`; al subirlo al repo se publica para todos.
-
-## Datos sin base de datos
-
-Mientras no exista backend, todo vive en dos capas:
-
-- `src/data.js` — el arreglo con los fotógrafos, colecciones y fotos publicadas de forma
-  permanente. Editar este archivo es publicar.
-- `src/store.js` — almacenamiento local del navegador para invitaciones generadas, envíos
-  pendientes y aprobaciones.
-
-## Estructura
-
-```
-├── index.html / collections.html / creators.html / us.html
-├── invitacion.html          # formulario por invitación
-├── panel.html               # panel del curador (solo local)
-├── vercel.json              # bloquea /panel.html en producción
-└── src/
-    ├── data.js              # arreglo de fotógrafos y colecciones
-    ├── store.js             # almacenamiento local (sustituto de BD)
-    ├── main.js              # UI compartida: nav, modales, tarjetas
-    ├── styles.css           # fuente de estilos (Tailwind v4)
-    ├── stylesTW.css         # estilos compilados (build completo, sin CDN)
-    └── img/                 # fotografías optimizadas (máx. 1600 px) y favicon
+```bash
+python3 -m http.server 8000
+# Abre http://localhost:8000
 ```
 
-## Stack
-
-HTML + Tailwind v4 compilado (`src/stylesTW.css` incluye todas las clases del
-sitio: el build se generó escaneando todas las páginas, sin depender de ningún
-CDN). Tipografías JetBrains Mono y Noto Serif desde Google Fonts, con fallback
-de sistema si no hay red. Sin build: abre `index.html` y listo.
-
-Hecho con ❤️ por @Lott_Campuzano.
+Hecho con ❤️ por [@Lott_Campuzano](https://github.com/Lott-Campuzano).

@@ -1,20 +1,13 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "redirects": [
-    {
-      "source": "/panel.html",
-      "destination": "/index.html",
-      "permanent": false
-    },
-    {
-      "source": "/panel",
-      "destination": "/index.html",
-      "permanent": false
-    }
+  "rewrites": [
+    { "source": "/panel", "destination": "/panel.html" },
+    { "source": "/admin", "destination": "/panel.html" },
+    { "source": "/invitacion", "destination": "/invitacion.html" }
   ],
   "headers": [
     {
-      "source": "/panel.html",
+      "source": "/(panel|panel.html|admin)",
       "headers": [
         { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
       ]
