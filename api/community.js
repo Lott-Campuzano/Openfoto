@@ -1,10 +1,10 @@
 "use strict";
 
 /* ==========================================================================
-   Hiperfoco · Vercel Serverless Proxy -> Supabase community-api
+   Hiperfoco · Vercel Serverless Proxy -> Supabase hiperfoco-api
    --------------------------------------------------------------------------
-   Reenvía peticiones POST de mismo origen a la Edge Function `community-api`
-   de Supabase (`Bakend de sideprojects`) fijando `app: "hiperfoco"`,
+   Reenvía peticiones POST de mismo origen a la Edge Function aislada
+   `hiperfoco-api` de Supabase (esquema `hiperfoco`, rol `app_hiperfoco`),
    preservando `x-admin-token` y la IP real del cliente.
    ========================================================================== */
 
@@ -82,6 +82,7 @@ module.exports = async (req, res) => {
   const upstreamHeaders = {
     "content-type": "application/json",
     apikey: SUPABASE_PUBLISHABLE_KEY,
+    authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
     accept: "application/json"
   };
 
@@ -96,7 +97,7 @@ module.exports = async (req, res) => {
   }
 
   try {
-    const upstream = await fetch(`${SUPABASE_URL}/functions/v1/community-api`, {
+    const upstream = await fetch(`${SUPABASE_URL}/functions/v1/hiperfoco-api`, {
       method: "POST",
       headers: upstreamHeaders,
       body: JSON.stringify({ ...body, app: "hiperfoco" })
@@ -114,7 +115,7 @@ module.exports = async (req, res) => {
   } catch {
     sendJson(res, 502, {
       ok: false,
-      error: "No se pudo conectar con community-api en Supabase."
+      error: "No se pudo conectar con hiperfoco-api en Supabase."
     });
   }
 };

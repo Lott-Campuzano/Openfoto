@@ -29,7 +29,7 @@ module.exports = async (req, res) => {
   const timeout = setTimeout(() => controller.abort(), 5000);
 
   try {
-    const check = await fetch(`${SUPABASE_URL}/rest/v1/hiperfoco_collections?select=id&limit=1`, {
+    const check = await fetch(`${SUPABASE_URL}/functions/v1/hiperfoco-api?check=health`, {
       headers: {
         apikey: SUPABASE_PUBLISHABLE_KEY,
         authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
@@ -56,6 +56,8 @@ module.exports = async (req, res) => {
       ok: true,
       app: "hiperfoco",
       runtime: "vercel",
+      isolated: true,
+      schema: "hiperfoco",
       supabase
     })
   );
