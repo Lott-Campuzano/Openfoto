@@ -38,11 +38,11 @@ Where many see places, we see stories. Formerly *Openfoto* — running on **Verc
 
 - **Frontend:** Static HTML + precompiled Tailwind v4 (`src/stylesTW.css`) + darkroom & responsive modal styles (`src/hiperfoco.css`) + vanilla JavaScript (`src/supabase-client.js`, `src/main.js`, `src/panel.js`). Zero build step required.
 - **Vercel Serverless Layer (`api/*.js`):** Zero-dependency CommonJS Node.js functions running natively on Vercel:
-  - `GET /api/catalog` — Fetches active `hiperfoco_creators` and published `hiperfoco_collections` from Supabase REST (`s-maxage=15, stale-while-revalidate=60`), applying auto-retiring demo slot logic: real community collections always appear first, while the 4 initial seed collections (`is_demo = true`) automatically retire 1-for-1 as real series are published (or can be purged in 1 click from `/panel`).
-  - `POST /api/community` — Same-origin proxy pinning `app: "hiperfoco"` to the `community-api` Supabase Edge Function while forwarding `x-admin-token` and real client IP (`x-forwarded-for`).
-  - `GET /api/health` — Verifies Vercel serverless runtime and Supabase REST reachability.
-- **Database & Storage (`Supabase`):** Dedicated `hiperfoco_creators`, `hiperfoco_collections`, `hiperfoco_invites`, `hiperfoco_submissions`, and `hiperfoco_audit_logs` tables with strict RLS and the `hiperfoco` Storage bucket.
-- **Graceful Fallback:** When previewed locally without Vercel functions, `src/supabase-client.js` transparently falls back to direct Supabase REST / Edge Function calls (and to `src/data.js` if offline).
+  - `GET /api/catalog` — Queries the isolated `hiperfoco-api` Supabase Edge Function (`s-maxage=15, stale-while-revalidate=60`), applying auto-retiring demo slot logic: real community collections always appear first, while the 4 initial seed collections (`is_demo = true`) automatically retire 1-for-1 as real series are published (or can be purged in 1 click from `/panel`).
+  - `POST /api/community` — Same-origin proxy to the isolated `hiperfoco-api` Edge Function while forwarding `x-admin-token` and real client IP (`x-forwarded-for`).
+  - `GET /api/health` — Verifies Vercel serverless runtime and `hiperfoco-api` isolated schema reachability.
+- **Database Isolation & Storage (`Supabase`):** Physically isolated inside dedicated PostgreSQL schema `hiperfoco` (`creators`, `collections`, `invites`, `submissions`, `audit_logs`, `admin_config`, `rate_limits`) with least-privilege role `app_hiperfoco` (`SET LOCAL ROLE app_hiperfoco`), strict RLS, and dedicated `hiperfoco` Storage bucket — zero PostgREST exposure and zero cross-access to sibling projects.
+- **Graceful Fallback:** When previewed locally without Vercel functions, `src/supabase-client.js` transparently falls back to direct `hiperfoco-api` calls (and to `src/data.js` if offline).
 
 ### Deployment (Vercel + Supabase)
 
@@ -84,11 +84,11 @@ python3 -m http.server 8000
 
 - **Frontend:** HTML estático + Tailwind v4 compilado (`src/stylesTW.css`) + estilos del panel y modales (`src/hiperfoco.css`) + JavaScript vainilla (`src/supabase-client.js`, `src/main.js`, `src/panel.js`). Sin paso de build.
 - **Capa Serverless en Vercel (`api/*.js`):** Funciones CommonJS de Node.js sin dependencias externas:
-  - `GET /api/catalog` — Combina `hiperfoco_creators` activos y `hiperfoco_collections` publicadas con caché en el borde (`s-maxage=15, stale-while-revalidate=60`) y retiro automático de demos: las series reales siempre van primero y desplazan una a una a las 4 colecciones demo iniciales (`is_demo = true`) hasta retirarlas por completo.
-  - `POST /api/community` — Proxy de mismo origen hacia `community-api` fijando `app: "hiperfoco"`, reenviando `x-admin-token` y la IP real del cliente.
-  - `GET /api/health` — Verifica el estado del runtime de Vercel y la conectividad con Supabase REST.
-- **Base de datos y almacenamiento (`Supabase`):** Tablas `hiperfoco_*` con Row-Level Security (RLS) estricto y bucket `hiperfoco`.
-- **Respaldo automático:** En servidores estáticos locales sin `vercel dev`, el cliente cae a Supabase directo y a `src/data.js` si no hay red.
+  - `GET /api/catalog` — Consulta la Edge Function aislada `hiperfoco-api` con caché en el borde (`s-maxage=15, stale-while-revalidate=60`) y retiro automático de demos: las series reales siempre van primero y desplazan una a una a las 4 colecciones demo iniciales (`is_demo = true`) hasta retirarlas por completo.
+  - `POST /api/community` — Proxy de mismo origen hacia la Edge Function aislada `hiperfoco-api`, reenviando `x-admin-token` y la IP real del cliente.
+  - `GET /api/health` — Verifica el estado del runtime de Vercel y la conectividad aislada con `hiperfoco-api`.
+- **Aislamiento en base de datos y almacenamiento (`Supabase`):** Esquema PostgreSQL dedicado `hiperfoco` (`creators`, `collections`, `invites`, `submissions`, `audit_logs`, `admin_config`, `rate_limits`) con rol de privilegio mínimo `app_hiperfoco`, RLS estricto y bucket exclusivo `hiperfoco`.
+- **Respaldo automático:** En servidores estáticos locales sin `vercel dev`, el cliente cae a `hiperfoco-api` directo y a `src/data.js` si no hay red.
 
 ### Despliegue (Vercel + Supabase)
 

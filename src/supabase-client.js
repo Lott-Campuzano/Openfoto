@@ -2,19 +2,17 @@
    Hiperfoco — Cliente Vercel API + Supabase
    --------------------------------------------------------------------------
    - En producción sobre Vercel: usa endpoints de mismo origen `/api/catalog`
-     y `/api/community` (con caché de borde y proxy seguro a `community-api`).
-   - En vistas locales sin `vercel dev`: cae automáticamente a Supabase REST
-     y Edge Function directos aplicando la misma regla de retiro automático
-     de colecciones demo (estilo La Freqüencia 2.0).
+     y `/api/community` (con caché de borde y proxy seguro a `hiperfoco-api`).
+   - En vistas locales sin `vercel dev`: cae automáticamente a la Edge Function
+     aislada `hiperfoco-api` (esquema dedicado `hiperfoco`, rol `app_hiperfoco`).
    ========================================================================== */
 
 const HIPERFOCO_API = (() => {
   const SUPABASE_URL = "https://llhtwmbtpuzjuzijufnl.supabase.co";
   const PUBLISHABLE_KEY = "sb_publishable_7VBedrNmI8DrqOO1xTmTVw_TY5KSx20";
-  const API_URL = `${SUPABASE_URL}/functions/v1/community-api`;
+  const API_URL = `${SUPABASE_URL}/functions/v1/hiperfoco-api`;
   const APP = "hiperfoco";
   const TOKEN_KEY = "hiperfoco.admin.session.v1";
-  const DEMO_SLOT_TARGET = 4;
 
   const CAN_USE_SAME_ORIGIN =
     typeof window !== "undefined" &&
@@ -54,8 +52,9 @@ const HIPERFOCO_API = (() => {
     }
   }
 
-  async function restGet(path) {
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+  async function directCatalogGet() {
+    const res = await fetch(API_URL, {
+      method: "GET",
       headers: {
         apikey: PUBLISHABLE_KEY,
         authorization: `Bearer ${PUBLISHABLE_KEY}`,
@@ -63,83 +62,12 @@ const HIPERFOCO_API = (() => {
       },
       cache: "no-store"
     });
-    if (!res.ok) throw new Error(`Supabase REST error (${res.status})`);
+    if (!res.ok) throw new Error(`Supabase hiperfoco-api error (${res.status})`);
     return res.json();
   }
 
-  /* Regla de retiro automático estilo La Freqüencia 2.0:
-     las series reales siempre van primero y desplazan 1-a-1 a las demos
-     hasta retirarlas por completo al alcanzar 4 series reales. */
-  function assembleActiveCatalog(creators, collections) {
-    const creatorById = new Map();
-    (Array.isArray(creators) ? creators : []).forEach((cr) => {
-      creatorById.set(cr.id, cr);
-    });
-
-    const validCollections = (Array.isArray(collections) ? collections : []).filter((col) =>
-      creatorById.has(col.creator_id)
-    );
-
-    const realCollections = validCollections.filter((col) => !col.is_demo);
-    const demoCollections = validCollections.filter((col) => Boolean(col.is_demo));
-    const demoLimit = Math.max(0, DEMO_SLOT_TARGET - realCollections.length);
-    const activeDemos = demoCollections.slice(0, demoLimit);
-    const activeCollections = [...realCollections, ...activeDemos];
-
-    const grouped = new Map();
-    activeCollections.forEach((col) => {
-      const cr = creatorById.get(col.creator_id);
-      if (!cr) return;
-
-      if (!grouped.has(cr.id)) {
-        grouped.set(cr.id, {
-          id: cr.slug || cr.id,
-          dbId: cr.id,
-          nombre: cr.name,
-          alias: cr.alias || "",
-          bio: cr.bio || "",
-          email: cr.email || "",
-          web: cr.website || "",
-          instagram: cr.instagram || "",
-          isDemo: Boolean(cr.is_demo),
-          colecciones: []
-        });
-      }
-
-      const photos = Array.isArray(col.photos) ? col.photos.filter(Boolean) : [];
-      const cover = col.cover_url || photos[0] || "";
-      grouped.get(cr.id).colecciones.push({
-        id: col.slug || col.id,
-        dbId: col.id,
-        titulo: col.title,
-        anio: col.year || "",
-        narrativa: col.narrative || "",
-        tecnica: col.technique || "",
-        inspiracion: col.inspiration || "",
-        portada: cover,
-        fotos: photos.length ? photos : cover ? [cover] : [],
-        featured: Boolean(col.featured),
-        isDemo: Boolean(col.is_demo),
-        origen: "supabase"
-      });
-    });
-
-    const allActive = Array.from(grouped.values()).filter((p) => p.colecciones.length > 0);
-    const realPhotographers = allActive.filter((p) => p.colecciones.some((c) => !c.isDemo));
-    const demoPhotographers = allActive.filter((p) => p.colecciones.every((c) => c.isDemo));
-
-    return {
-      photographers: [...realPhotographers, ...demoPhotographers],
-      meta: {
-        realCount: realCollections.length,
-        activeDemoCount: Math.min(demoCollections.length, demoLimit),
-        totalDemoInDb: demoCollections.length
-      }
-    };
-  }
-
   /* Devuelve { photographers, source, meta } desde /api/catalog (Vercel),
-     con respaldo directo a Supabase REST y finalmente a src/data.js sin red. */
+     con respaldo directo a `hiperfoco-api` y finalmente a src/data.js sin red. */
   async function fetchPhotographers() {
     if (!preferDirectCatalog) {
       try {
@@ -152,7 +80,7 @@ const HIPERFOCO_API = (() => {
           if (data && data.ok !== false && Array.isArray(data.photographers)) {
             return {
               photographers: data.photographers,
-              source: data.source || "vercel+supabase",
+              source: data.source || "vercel+supabase-isolated",
               meta: data.meta || { realCount: 0, activeDemoCount: 0, totalDemoInDb: 0 }
             };
           }
@@ -166,13 +94,14 @@ const HIPERFOCO_API = (() => {
     }
 
     try {
-      const [creators, collections] = await Promise.all([
-        restGet("hiperfoco_creators?select=*&is_active=eq.true&order=created_at.asc"),
-        restGet("hiperfoco_collections?select=*&is_published=eq.true&order=sort_order.asc,created_at.desc")
-      ]);
-
-      const { photographers, meta } = assembleActiveCatalog(creators, collections);
-      return { photographers, source: "supabase", meta };
+      const direct = await directCatalogGet();
+      if (direct && direct.ok !== false && Array.isArray(direct.photographers)) {
+        return {
+          photographers: direct.photographers,
+          source: direct.source || "supabase-isolated",
+          meta: direct.meta || { realCount: 0, activeDemoCount: 0, totalDemoInDb: 0 }
+        };
+      }
     } catch (err) {
       console.warn("Hiperfoco · respaldo local activado:", err.message);
     }
