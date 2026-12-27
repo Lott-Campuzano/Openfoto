@@ -1,15 +1,51 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
   "rewrites": [
     { "source": "/panel", "destination": "/panel.html" },
     { "source": "/admin", "destination": "/panel.html" },
-    { "source": "/invitacion", "destination": "/invitacion.html" }
+    { "source": "/invitacion", "destination": "/invitacion.html" },
+    { "source": "/colecciones", "destination": "/collections.html" },
+    { "source": "/creadores", "destination": "/creators.html" },
+    { "source": "/nosotros", "destination": "/us.html" }
   ],
   "headers": [
     {
-      "source": "/(panel|panel.html|admin)",
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
+      ]
+    },
+    {
+      "source": "/panel",
       "headers": [
         { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
+      "source": "/panel.html",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
+      "source": "/admin",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-store" }
+      ]
+    },
+    {
+      "source": "/api/catalog",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, s-maxage=15, stale-while-revalidate=60" }
       ]
     }
   ]

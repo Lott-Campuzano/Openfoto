@@ -89,6 +89,21 @@
     }
   }
 
+  function renderDemoBanner() {
+    const banner = $("#hf-demo-banner");
+    const text = $("#hf-demo-banner-text");
+    if (!banner || !text) return;
+    const demoCount = Number.isFinite(Number(state.stats.demoCollections))
+      ? Number(state.stats.demoCollections)
+      : state.collections.filter((c) => Boolean(c.is_demo)).length;
+    banner.hidden = demoCount <= 0;
+    if (demoCount > 0) {
+      const plural = demoCount === 1 ? "colección demo" : "colecciones demo";
+      text.textContent =
+        `Hay ${demoCount} ${plural} en la base de datos. Se retiran automáticamente de la vista pública conforme se publican series reales, o puedes retirarlas ahora.`;
+    }
+  }
+
   function renderAll() {
     const s = state.stats;
     $("#st-pending").textContent = String(s.pendingSubmissions ?? 0);
@@ -97,6 +112,7 @@
     $("#st-creators").textContent = String(s.totalCreators ?? 0);
     $("#hf-sync-meta").textContent = `Supabase conectado · ${fmtDate(new Date().toISOString())}`;
 
+    renderDemoBanner();
     renderSubmissions();
     renderInvites();
     renderNewColCreators();
@@ -205,6 +221,7 @@
             <span class="jm-regular-mini text-zinc-400 ml-2">${esc(cMap.get(col.creator_id) || "Creador")} · ${esc(col.year || "")} · ${(col.photos || []).length} fotos</span>
           </div>
           <div class="flex gap-2">
+            ${col.is_demo ? `<span class="hf-badge hf-demo-badge">DEMO</span>` : ""}
             <span class="hf-badge ${col.is_published ? "hf-badge--ok" : ""}">${col.is_published ? "Publicada" : "Oculta"}</span>
             ${col.featured ? `<span class="hf-badge hf-badge--warn">Destacada</span>` : ""}
           </div>
@@ -241,7 +258,10 @@
             <strong class="ns-bold text-zinc-50">${esc(c.name)}</strong>
             <span class="jm-regular-mini text-zinc-400 ml-2">${esc(c.alias || "")}${c.instagram ? ` · @${esc(c.instagram)}` : ""}</span>
           </div>
-          <span class="hf-badge ${c.is_active ? "hf-badge--ok" : ""}">${c.is_active ? "Activo" : "Oculto"}</span>
+          <div class="flex gap-2">
+            ${c.is_demo ? `<span class="hf-badge hf-demo-badge">DEMO</span>` : ""}
+            <span class="hf-badge ${c.is_active ? "hf-badge--ok" : ""}">${c.is_active ? "Activo" : "Oculto"}</span>
+          </div>
         </summary>
         <form class="mt-4 space-y-3" data-edit-creator="${esc(c.id)}">
           <div class="hf-grid-2">
@@ -314,6 +334,21 @@
     });
 
     $("#hf-refresh").addEventListener("click", () => refreshDashboard());
+
+    $("#hf-purge-demos")?.addEventListener("click", async () => {
+      const btn = $("#hf-purge-demos");
+      if (!window.confirm("¿Retirar definitivamente las colecciones demo de Supabase?")) return;
+      btn.disabled = true;
+      try {
+        await HIPERFOCO_API.purgeDemos();
+        toast("Colecciones demo retiradas de Supabase.");
+        await refreshDashboard();
+      } catch (ex) {
+        toast(ex.message || "No se pudieron retirar las colecciones demo.");
+      } finally {
+        btn.disabled = false;
+      }
+    });
 
     document.querySelectorAll("[data-hf-tab]").forEach((btn) => {
       btn.addEventListener("click", () => switchTab(btn.dataset.hfTab));

@@ -46,20 +46,23 @@
         <div class="container mx-auto">
             <h1 class="text-3xl ns-bold text-zinc-50 sm:text-4xl lg:text-5xl">
                 Colecciones
-                <span class="block w-full ns-bold text-transparent bg-clip-text bg-gradient-to-r from-yellow-500 via-amber-600 to-red-700 lg:inline">
+                <span class="block w-full ns-bold text-amber-500 lg:inline">
                 publicadas.
                 </span>
             </h1>
             <p class="jm-regular-mini text-zinc-400 max-w-screen-sm mt-4" id="resumen-colecciones">Cargando archivo…</p>
-            <br>
-            <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-4" id="grid-colecciones"></div>
+            <div class="hf-demo-notice" id="aviso-demo" hidden>
+                <span class="hf-badge hf-demo-badge">DEMO</span>
+                <span>Mostrando colecciones demo iniciales — se retirarán automáticamente conforme se publiquen series reales de la comunidad.</span>
+            </div>
+            <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4" id="grid-colecciones"></div>
             <div class="mt-16 space-y-6" id="fichas-colecciones"></div>
         </div>
     </section>
 </main>
 
 <footer class="bg-zinc-800 py-6 sm:py-12 text-center text-zinc-50">
-    <p class="jm-regular">Hiperfoco · Hecho con ❤️ por @Lott_Campuzano.</p>
+    <p class="jm-regular">Hiperfoco · Archivo comunitario de fotografía independiente</p>
     <nav aria-label="Enlaces del pie" class="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 jm-regular-mini">
         <a class="text-zinc-400 hover:text-yellow-600" href="./index.html">Inicio</a>
         <a class="text-zinc-400 hover:text-yellow-600" href="./creators.html">Creadores</a>
@@ -67,12 +70,11 @@
         <a class="text-zinc-400 hover:text-yellow-600" href="./invitacion.html">¿Tienes invitación? Publica tu colección</a>
         <a class="text-zinc-400 hover:text-yellow-600" href="./panel.html">Curaduría</a>
     </nav>
+    <p class="hf-signature">Hecho con &lt;3 por <a href="https://lott-campuzano.vercel.app/" target="_blank" rel="noopener noreferrer">Lott Campuzano</a></p>
 </footer>
 
-<div aria-modal="true" class="fixed inset-0 bg-zinc-900/60 backdrop-blur-sm hidden items-center justify-center z-50 overflow-y-auto py-10"
-     id="hiperfoco-modal" role="dialog">
-    <div class="bg-zinc-800 p-6 rounded-lg max-w-4xl w-full mx-auto text-left shadow-2xl shadow-zinc-300/50"
-         id="hiperfoco-modal-contenido"></div>
+<div class="hf-modal-backdrop" id="hiperfoco-modal" hidden role="dialog" aria-modal="true" aria-labelledby="hf-modal-title">
+    <div class="hf-modal-sheet" id="hiperfoco-modal-contenido"></div>
 </div>
 
 <script src="./src/data.js"></script>
@@ -80,25 +82,35 @@
 <script src="./src/main.js"></script>
 <script>
     document.addEventListener("DOMContentLoaded", async () => {
-        const fotografos = await cargarFotografos();
+        const { photographers: fotografos, meta } = await cargarCatalogo();
         const planas = fotografos.flatMap((a) => a.colecciones.map((c) => ({ col: c, autor: a })));
         const nombres = (n, uno, varios) => (n === 1 ? uno : varios);
         document.getElementById("resumen-colecciones").textContent =
             `${planas.length} ${nombres(planas.length, "colección", "colecciones")} de ${fotografos.length} ${nombres(fotografos.length, "fotógrafo independiente", "fotógrafos independientes")}.`;
 
-        document.getElementById("grid-colecciones").innerHTML =
-            planas.map(({ col, autor }) => tarjetaColeccion(col, autor)).join("");
+        const avisoDemo = document.getElementById("aviso-demo");
+        if (avisoDemo) {
+            const hayDemos = (meta && Number(meta.activeDemoCount) > 0) || planas.some((p) => Boolean(p.col.isDemo));
+            avisoDemo.hidden = !hayDemos;
+        }
 
-        document.getElementById("fichas-colecciones").innerHTML = planas.slice().reverse().map(({ col, autor }) => `
+        document.getElementById("grid-colecciones").innerHTML =
+            planas.map(({ col, autor }) => tarjetaColeccion(col, autor)).join("") ||
+            `<p class="jm-regular-mini text-zinc-400 col-span-full">Aún no hay colecciones publicadas.</p>`;
+
+        document.getElementById("fichas-colecciones").innerHTML = planas.map(({ col, autor }) => `
             <article class="rounded-lg bg-zinc-800 p-6 shadow-lg shadow-zinc-950/50">
                 <div class="flex flex-wrap items-baseline justify-between gap-2">
-                    <h2 class="text-2xl ns-bold text-zinc-50">${esc(col.titulo)}</h2>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <h2 class="text-2xl ns-bold text-zinc-50">${esc(col.titulo)}</h2>
+                        ${col.isDemo ? `<span class="hf-badge hf-demo-badge">DEMO</span>` : ""}
+                    </div>
                     <span class="jm-regular-mini text-amber-600">${esc(autor.nombre)}${col.anio ? ` · ${esc(col.anio)}` : ""}</span>
                 </div>
                 <p class="ns-light text-zinc-300 mt-3 leading-relaxed">${esc(col.narrativa)}</p>
                 ${col.tecnica ? `<p class="jm-regular-mini text-zinc-400 mt-3"><strong class="text-zinc-50">Técnica:</strong> ${esc(col.tecnica)}</p>` : ""}
                 ${col.inspiracion ? `<p class="jm-regular-mini text-zinc-400 mt-2"><strong class="text-zinc-50">Inspiración:</strong> ${esc(col.inspiracion)}</p>` : ""}
-                <button class="mt-4 inline-block rounded-lg border border-zinc-500 bg-transparent px-4 py-2 jm-regular-mini text-zinc-300 hover:text-zinc-100 hover:ring-1 hover:ring-zinc-300 transition"
+                <button class="mt-4 hf-btn" type="button"
                         onclick="abrirColeccion('${esc(col.id)}')">Ver galería</button>
             </article>`).join("");
     });

@@ -252,3 +252,647 @@
   font-size: 0.78rem;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
 }
+
+.hf-signature {
+  width: min(44rem, calc(100% - 3rem));
+  margin: 1.5rem auto 0;
+  padding-top: 1rem;
+  border-top: 1px solid #3f3f46;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  color: #a1a1aa;
+}
+
+.hf-signature a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.hf-signature a:hover,
+.hf-signature a:focus-visible {
+  color: #fafafa;
+}
+
+/* ==========================================================================
+   Modal responsivo (móvil, tablet y escritorio)
+   ========================================================================== */
+html.hf-modal-open,
+body.hf-modal-open {
+  overflow: hidden;
+  touch-action: none;
+}
+
+.hf-modal-backdrop[hidden] {
+  display: none !important;
+}
+
+.hf-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+  background: rgba(9, 9, 11, 0.82);
+}
+
+.hf-modal-sheet {
+  width: 100%;
+  max-width: 56rem;
+  max-height: 92vh;
+  max-height: 92dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #1c1c20;
+  border: 1px solid #3f3f46;
+  border-radius: 1rem 1rem 0 0;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+  color: #fafafa;
+  text-align: left;
+}
+
+.hf-modal-head {
+  flex: none;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #2e2e34;
+  background: #18181b;
+}
+
+.hf-modal-title-group {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.hf-modal-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hf-modal-title {
+  font-family: "Noto Serif", serif;
+  font-weight: 700;
+  font-size: 1.35rem;
+  line-height: 1.25;
+  color: #fafafa;
+  overflow-wrap: anywhere;
+}
+
+.hf-modal-sub {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  color: #f59e0b;
+  margin-top: 0.3rem;
+}
+
+.hf-modal-close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 0.5rem;
+  border: 1px solid #3f3f46;
+  background: #27272a;
+  color: #e4e4e7;
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.hf-modal-close:hover {
+  border-color: #d97706;
+  background: #3f3f46;
+  color: #ffffff;
+}
+
+.hf-modal-close:focus-visible {
+  outline: 2px solid #d97706;
+  outline-offset: 2px;
+  border-color: #d97706;
+  color: #ffffff;
+}
+
+.hf-modal-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  padding: 1.25rem;
+}
+
+.hf-modal-section {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.hf-modal-divider {
+  border: 0;
+  border-top: 1px solid #2e2e34;
+  margin: 1.15rem 0;
+}
+
+.hf-modal-gallery {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+}
+
+.hf-modal-photo {
+  display: block;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: #09090b;
+  border: 1px solid #2e2e34;
+  transition: border-color 0.2s ease;
+}
+
+.hf-modal-photo:hover,
+.hf-modal-photo:focus-visible {
+  border-color: #a1a1aa;
+  outline: none;
+}
+
+.hf-modal-photo img {
+  display: block;
+  width: 100%;
+  height: 15rem;
+  object-fit: cover;
+}
+
+.hf-modal-gallery--single {
+  grid-template-columns: 1fr;
+}
+
+.hf-modal-gallery--single .hf-modal-photo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.5rem;
+}
+
+.hf-modal-gallery--single .hf-modal-photo img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 62vh;
+  object-fit: contain;
+  border-radius: 0.35rem;
+}
+
+@media (min-width: 520px) {
+  .hf-modal-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hf-modal-gallery--single {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 640px) {
+  .hf-modal-backdrop {
+    align-items: center;
+    padding: 1.5rem;
+  }
+
+  .hf-modal-sheet {
+    max-height: 88vh;
+    max-height: 88dvh;
+    border-radius: 0.75rem;
+  }
+
+  .hf-modal-head {
+    padding: 1.15rem 1.5rem;
+  }
+
+  .hf-modal-title {
+    font-size: 1.6rem;
+  }
+
+  .hf-modal-body {
+    padding: 1.5rem;
+  }
+
+  .hf-modal-photo img {
+    height: 16.5rem;
+  }
+}
+
+@media (min-width: 960px) {
+  .hf-modal-gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .hf-modal-gallery--single {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   Tarjetas de colección táctiles y etiquetas Demo
+   ========================================================================== */
+.hf-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid #27272a;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  background: #18181b;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.hf-card:hover {
+  border-color: #71717a;
+}
+
+.hf-card:focus-visible {
+  outline: 2px solid #d97706;
+  outline-offset: 2px;
+  border-color: #d97706;
+}
+
+.hf-card-media {
+  position: relative;
+  width: 100%;
+  height: 16rem;
+  overflow: hidden;
+  background: #09090b;
+}
+
+@media (min-width: 640px) {
+  .hf-card-media {
+    height: 18rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .hf-card-media {
+    height: 20rem;
+  }
+}
+
+.hf-card-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+@media (hover: hover) {
+  .hf-card:hover .hf-card-img {
+    transform: scale(1.03);
+  }
+}
+
+.hf-card-scrim {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1rem;
+  background: linear-gradient(
+    to top,
+    rgba(9, 9, 11, 0.88) 0%,
+    rgba(9, 9, 11, 0.35) 55%,
+    transparent 100%
+  );
+}
+
+.hf-card-top {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  display: flex;
+  gap: 0.35rem;
+  z-index: 2;
+}
+
+.hf-card-title {
+  font-family: "Noto Serif", serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  line-height: 1.25;
+  color: #fafafa;
+}
+
+.hf-card-author {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.74rem;
+  color: #d4d4d8;
+  margin-top: 0.25rem;
+}
+
+.hf-card-excerpt {
+  display: none;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: #e4e4e7;
+  margin-top: 0.55rem;
+}
+
+@media (hover: hover) and (min-width: 1024px) {
+  .hf-card:hover .hf-card-excerpt,
+  .hf-card:focus-visible .hf-card-excerpt {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+.hf-demo-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.14rem 0.48rem;
+  border-radius: 0.25rem;
+  background: rgba(9, 9, 11, 0.8);
+  border: 1px solid #52525b;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #d4d4d8;
+}
+
+.hf-demo-badge {
+  border-color: #71717a;
+  color: #d4d4d8;
+  background: rgba(113, 113, 122, 0.16);
+  letter-spacing: 0.06em;
+  font-size: 0.66rem;
+  text-transform: uppercase;
+}
+
+.hf-demo-notice[hidden],
+.hf-demo-banner[hidden] {
+  display: none !important;
+}
+
+.hf-demo-notice {
+  margin-top: 1.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.45rem;
+  border: 1px solid #3f3f46;
+  background: #18181b;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: #a1a1aa;
+}
+
+.hf-demo-banner {
+  margin-top: 1.25rem;
+  padding: 1rem 1.25rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(217, 119, 6, 0.55);
+  background: #18181b;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* ==========================================================================
+   Historias editoriales de la comunidad (portada)
+   ========================================================================== */
+.hf-stories-list {
+  display: grid;
+  gap: 2.25rem;
+}
+
+.hf-story-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  background: #18181b;
+  border: 1px solid #27272a;
+  border-radius: 0.65rem;
+  overflow: hidden;
+}
+
+.hf-story-media {
+  position: relative;
+  margin: 0;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #09090b;
+}
+
+.hf-story-media-btn {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.hf-story-media-btn:focus-visible {
+  outline: 2px solid #d97706;
+  outline-offset: -2px;
+}
+
+.hf-story-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+@media (hover: hover) {
+  .hf-story-media-btn:hover img {
+    transform: scale(1.025);
+  }
+}
+
+.hf-story-content {
+  padding: 1.5rem 1.25rem 1.65rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.9rem;
+}
+
+.hf-story-eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.76rem;
+  color: #f59e0b;
+}
+
+.hf-story-title {
+  font-family: "Noto Serif", serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: #fafafa;
+}
+
+.hf-story-narrative {
+  font-family: "Noto Serif", serif;
+  font-weight: 300;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #d4d4d8;
+}
+
+.hf-story-tech {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.76rem;
+  line-height: 1.55;
+  color: #a1a1aa;
+  border-left: 2px solid #3f3f46;
+  padding-left: 0.75rem;
+}
+
+@media (min-width: 768px) {
+  .hf-stories-list {
+    gap: 3rem;
+  }
+
+  .hf-story-card {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  }
+
+  .hf-story-media {
+    aspect-ratio: auto;
+    min-height: 22rem;
+    height: 100%;
+  }
+
+  .hf-story-content {
+    padding: 2rem 2.25rem;
+  }
+
+  .hf-story-card--rev .hf-story-media {
+    order: 2;
+  }
+
+  .hf-story-card--rev .hf-story-content {
+    order: 1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hf-story-title {
+    font-size: 1.85rem;
+  }
+}
+
+/* ==========================================================================
+   Utilidades de respaldo (complementan src/stylesTW.css precompilado)
+   ========================================================================== */
+@layer utilities {
+  .bg-zinc-950 {
+    background-color: var(--color-zinc-950, #09090b);
+  }
+
+  .text-amber-500 {
+    color: var(--color-amber-500, #f59e0b);
+  }
+
+  .border-t {
+    border-top-style: solid;
+    border-top-width: 1px;
+  }
+
+  .border-zinc-800 {
+    border-color: var(--color-zinc-800, #27272a);
+  }
+
+  .border-amber-600\/50 {
+    border-color: rgba(217, 119, 6, 0.5);
+    border-color: color-mix(in oklab, var(--color-amber-600, #d97706) 50%, transparent);
+  }
+
+  .py-16 {
+    padding-block: 4rem;
+  }
+
+  .p-5 {
+    padding: 1.25rem;
+  }
+
+  .pt-3 {
+    padding-top: 0.75rem;
+  }
+
+  .pb-3 {
+    padding-bottom: 0.75rem;
+  }
+
+  .mt-5 {
+    margin-top: 1.25rem;
+  }
+
+  .mb-6 {
+    margin-bottom: 1.5rem;
+  }
+
+  .ml-2 {
+    margin-left: 0.5rem;
+  }
+
+  .my-6 {
+    margin-block: 1.5rem;
+  }
+
+  .gap-3 {
+    gap: 0.75rem;
+  }
+
+  .max-w-screen-lg {
+    max-width: 64rem;
+  }
+
+  .cursor-pointer {
+    cursor: pointer;
+  }
+
+  .space-y-3 > :not(:last-child) {
+    margin-block-end: 0.75rem;
+  }
+
+  .hover\:bg-zinc-100:hover {
+    background-color: var(--color-zinc-100, #f4f4f5);
+  }
+
+  .hover\:text-zinc-950:hover {
+    color: var(--color-zinc-950, #09090b);
+  }
+
+  .hover\:border-zinc-100:hover {
+    border-color: var(--color-zinc-100, #f4f4f5);
+  }
+}
+

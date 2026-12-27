@@ -45,7 +45,7 @@
     <div class="container mx-auto max-w-screen-md">
 
         <section class="rounded-lg bg-zinc-800 p-8 shadow-lg shadow-zinc-950/50 text-center" id="verificando">
-            <p class="jm-regular-mini text-zinc-400">Verificando invitación en Supabase…</p>
+            <p class="jm-regular-mini text-zinc-400">Verificando invitación…</p>
         </section>
 
         <!-- Código manual o enlace inválido -->
@@ -81,19 +81,18 @@
         <section id="formulario-invitacion" hidden>
             <h1 class="text-3xl ns-bold text-zinc-50 sm:text-4xl">
                 Bienvenido a Hiperfoco,
-                <span class="block w-full ns-bold text-transparent bg-clip-text bg-gradient-to-r from-yellow-500 via-amber-600 to-red-700 lg:inline">
+                <span class="block w-full ns-bold text-amber-500 lg:inline">
                 tu lugar te está esperando.
                 </span>
             </h1>
             <p class="jm-regular-mini text-amber-500 mt-3" id="inv-meta-badge"></p>
             <p class="jm-regular-mini text-zinc-400 mt-2 max-w-screen-sm">
-                Este enlace es personal y de un solo uso. Sube tus fotos directamente a Supabase Storage y completa
+                Este enlace es personal y de un solo uso. Sube tus fotografías en alta calidad y completa
                 el contexto de tu serie; el equipo la revisará antes de publicar.
             </p>
             <div class="hf-alert mt-4" id="inv-aviso" hidden></div>
-            <br>
 
-            <form class="rounded-lg bg-zinc-800 p-6 sm:p-8 shadow-lg shadow-zinc-950/50 space-y-10" id="form-inv" novalidate>
+            <form class="mt-6 rounded-lg bg-zinc-800 p-6 sm:p-8 shadow-lg shadow-zinc-950/50 space-y-10" id="form-inv" novalidate>
                 <fieldset class="space-y-5">
                     <legend class="text-xl ns-bold text-zinc-50 pb-1">1 · Tus datos de contacto</legend>
                     <div>
@@ -157,7 +156,7 @@
                             Selecciona hasta <span id="max-fotos-label">6</span> fotos (JPG, PNG o WebP)
                         </label>
                         <input accept="image/jpeg,image/png,image/webp" class="hf-input" id="fotos" multiple name="fotos" type="file">
-                        <p class="jm-regular-mini text-zinc-400 mt-2" id="estado-subida">Se optimizan y suben a Supabase Storage automáticamente.</p>
+                        <p class="jm-regular-mini text-zinc-400 mt-2" id="estado-subida">Las fotografías se optimizan automáticamente al subirlas.</p>
                         <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 mt-3" id="vista-previa"></div>
                         <p class="jm-regular-mini text-amber-500 mt-2" id="error-fotos" hidden></p>
                     </div>
@@ -172,7 +171,8 @@
 </main>
 
 <footer class="bg-zinc-800 py-6 sm:py-12 text-center text-zinc-50">
-    <p class="jm-regular">Hiperfoco · Hecho con ❤️ por @Lott_Campuzano.</p>
+    <p class="jm-regular">Hiperfoco · Archivo comunitario de fotografía independiente</p>
+    <p class="hf-signature">Hecho con &lt;3 por <a href="https://lott-campuzano.vercel.app/" target="_blank" rel="noopener noreferrer">Lott Campuzano</a></p>
 </footer>
 
 <script src="./src/data.js"></script>
@@ -274,7 +274,7 @@
         }
         uploading = true;
         input.disabled = true;
-        status.textContent = `Subiendo ${files.length} fotografía(s) a Supabase Storage…`;
+        status.textContent = `Subiendo ${files.length} fotografía(s)…`;
         for (const file of files) {
             try {
                 const up = await HIPERFOCO_API.uploadInvitePhoto(activeToken, file);
@@ -288,7 +288,7 @@
         uploading = false;
         input.disabled = false;
         input.value = "";
-        status.textContent = `${uploadedUrls.length} de ${maxPhotos} fotos listas en Storage.`;
+        status.textContent = `${uploadedUrls.length} de ${maxPhotos} fotos listas.`;
     });
 
     document.getElementById("form-inv").addEventListener("submit", async (e) => {

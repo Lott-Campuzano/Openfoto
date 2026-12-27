@@ -46,19 +46,18 @@
         <div class="container mx-auto">
             <h1 class="text-3xl ns-bold text-zinc-50 sm:text-4xl lg:text-5xl">
                 Los fotógrafos detrás
-                <span class="block w-full ns-bold text-transparent bg-clip-text bg-gradient-to-r from-yellow-500 via-amber-600 to-red-700 lg:inline">
+                <span class="block w-full ns-bold text-amber-500 lg:inline">
                 de cada historia.
                 </span>
             </h1>
             <p class="jm-regular-mini text-zinc-400 max-w-screen-sm mt-4" id="resumen-creadores">Cargando creadores…</p>
-            <br>
-            <div class="grid grid-cols-1 gap-6 md:grid-cols-2" id="grid-creadores"></div>
+            <div class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2" id="grid-creadores"></div>
         </div>
     </section>
 </main>
 
 <footer class="bg-zinc-800 py-6 sm:py-12 text-center text-zinc-50">
-    <p class="jm-regular">Hiperfoco · Hecho con ❤️ por @Lott_Campuzano.</p>
+    <p class="jm-regular">Hiperfoco · Archivo comunitario de fotografía independiente</p>
     <nav aria-label="Enlaces del pie" class="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 jm-regular-mini">
         <a class="text-zinc-400 hover:text-yellow-600" href="./index.html">Inicio</a>
         <a class="text-zinc-400 hover:text-yellow-600" href="./collections.html">Colecciones</a>
@@ -66,12 +65,11 @@
         <a class="text-zinc-400 hover:text-yellow-600" href="./invitacion.html">¿Tienes invitación? Publica tu colección</a>
         <a class="text-zinc-400 hover:text-yellow-600" href="./panel.html">Curaduría</a>
     </nav>
+    <p class="hf-signature">Hecho con &lt;3 por <a href="https://lott-campuzano.vercel.app/" target="_blank" rel="noopener noreferrer">Lott Campuzano</a></p>
 </footer>
 
-<div aria-modal="true" class="fixed inset-0 bg-zinc-900/60 backdrop-blur-sm hidden items-center justify-center z-50 overflow-y-auto py-10"
-     id="hiperfoco-modal" role="dialog">
-    <div class="bg-zinc-800 p-6 rounded-lg max-w-4xl w-full mx-auto text-left shadow-2xl shadow-zinc-300/50"
-         id="hiperfoco-modal-contenido"></div>
+<div class="hf-modal-backdrop" id="hiperfoco-modal" hidden role="dialog" aria-modal="true" aria-labelledby="hf-modal-title">
+    <div class="hf-modal-sheet" id="hiperfoco-modal-contenido"></div>
 </div>
 
 <script src="./src/data.js"></script>
